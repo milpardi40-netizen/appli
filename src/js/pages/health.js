@@ -5,8 +5,13 @@
 import { icon } from '../icons.js';
 import { esc, fa, formatDate } from '../utils.js';
 import { appointmentCard, emptyState, sectionHead, ring, notice } from '../components.js';
-import { doctors, records, medicines, healthMetrics } from '../data.js';
-import { state, getVisits, isCancelled, getTakenMeds, toggleMedTaken } from '../state.js';
+import { doctors, records, healthMetrics } from '../data.js';
+import { state, getVisits, isCancelled, goTab } from '../state.js';
+import {
+  getMeds, todaySchedule, takenToday, toggleTaken, prettyTime, repeatLabel,
+  adherenceToday, nextDose, remindersOn, setRemindersOn, notificationPermission,
+  requestNotificationPermission, removeMed,
+} from '../meds.js';
 
 const TABS = [
   { id: 'visits', label: 'نوبت‌ها', icon: 'calendar' },
@@ -15,6 +20,7 @@ const TABS = [
 ];
 
 export function healthPage() {
+  const adherence = adherenceToday();
   return `
     <div class="section__head" style="margin:6px 0 12px">
       <div><h2 style="font-size:19px">سلامت من</h2><small>پرونده، نوبت‌ها و داروها</small></div>
@@ -33,7 +39,16 @@ export function healthPage() {
         .join('')}
     </div>
 
-    <div class="segment" role="tablist" style="margin-top:16px">
+    <div class="card card--flat" style="margin-top:10px;display:flex;gap:12px;align-items:center">
+      ${ring(adherence.ratio, '', 44)}
+      <div style="flex:1;min-width:0">
+        <b style="font-size:12px">پایبندی دارویی امروز</b>
+        <p class="tiny muted">${fa(adherence.done)} از ${fa(adherence.total)} دوز مصرف شده</p>
+      </div>
+      <button class="link" data-htab="meds" data-action="switch-tab">مشاهده</button>
+    </div>
+
+    <div class="segment" role="tablist" style="margin-top:14px">
       ${TABS.map(
         (t) => `<button role="tab" data-htab="${t.id}" aria-selected="${(state.healthTab || 'visits') === t.id}">${t.label}</button>`
       ).join('')}
@@ -45,102 +60,170 @@ export function healthPage() {
 
 function healthTabBody() {
   const tab = state.healthTab || 'visits';
+  if (tab === 'records') return recordsTab();
+  if (tab === 'meds') return medsTab();
+  return visitsTab();
+}
 
-  if (tab === 'visits') {
-    const visits = getVisits().map((v) => (isCancelled(v.id) ? { ...v, status: 'cancelled' } : v));
-    const upcoming = visits.filter((v) => v.status !== 'cancelled');
-    const past = visits.filter((v) => v.status === 'cancelled');
+/* ---------- نوبت‌ها ---------- */
+function visitsTab() {
+  const visits = getVisits().map((v) => (isCancelled(v.id) ? { ...v, status: 'cancelled' } : v));
+  const upcoming = visits.filter((v) => v.status !== 'cancelled');
+  const past = visits.filter((v) => v.status === 'cancelled');
 
-    if (!visits.length) {
-      return emptyState({
-        iconName: 'calendar',
-        title: 'هنوز نوبتی ندارید',
-        body: 'از فهرست پزشکان یک متخصص انتخاب کنید و نوبت بگیرید.',
-        actionLabel: 'رزرو نوبت',
-        action: 'goto-doctors',
-      });
-    }
-
-    return `
-      ${sectionHead('نوبت‌های پیش‌رو', `${fa(upcoming.length)} نوبت فعال`)}
-      <div class="stack-3">
-        ${upcoming.length
-          ? upcoming
-              .map((v) => {
-                const d = doctors.find((x) => x.id === v.doctorId) || doctors[0];
-                return appointmentCard(v, d);
-              })
-              .join('')
-          : `<div class="empty"><div class="empty__icon">${icon('calendar', 22)}</div><b>نوبت فعالی نیست</b><p>می‌توانید همین حالا نوبت جدید بگیرید.</p><button class="btn btn--sm" data-action="goto-doctors">رزرو نوبت</button></div>`}
-      </div>
-      ${past.length ? `<div class="section">${sectionHead('لغو‌شده', 'سوابق لغو')}<div class="stack-3">${past
-        .map((v) => appointmentCard(v, doctors.find((x) => x.id === v.doctorId) || doctors[0], { compact: true }))
-        .join('')}</div></div>` : ''}
-    `;
+  if (!visits.length) {
+    return emptyState({
+      iconName: 'calendar',
+      title: 'هنوز نوبتی ندارید',
+      body: 'از فهرست پزشکان یک متخصص انتخاب کنید و نوبت بگیرید.',
+      actionLabel: 'رزرو نوبت',
+      action: 'goto-doctors',
+    });
   }
 
-  if (tab === 'records') {
-    const kinds = { lab: { label: 'آزمایش', icon: 'flask', tone: 'tone-aqua' }, visit: { label: 'ویزیت', icon: 'stethoscope', tone: 'tone-teal' }, imaging: { label: 'تصویربرداری', icon: 'activity', tone: 'tone-indigo' } };
-    return `
-      ${sectionHead('سوابق پزشکی', `${fa(records.length)} مورد`)}
-      <div class="list">
-        ${records
-          .map((r) => {
-            const k = kinds[r.kind] || kinds.visit;
-            return `<button class="row" data-record="${r.id}">
-              <span class="row__icon ${k.tone}">${icon(k.icon, 19)}</span>
-              <span class="row__main">
-                <b>${esc(r.title)}</b>
-                <small>${formatDate(r.date.jy, r.date.jm, r.date.jd)} · ${esc(r.doctor)}</small>
-              </span>
-              <span class="row__end badge">${k.label} ${icon('chevron_left', 14)}</span>
-            </button>`;
-          })
-          .join('')}
-      </div>
-      <div class="section">
-        <div class="card card--mint" style="display:flex;gap:12px;align-items:center">
-          <span class="row__icon" style="background:#fff">${icon('flask', 19)}</span>
-          <div style="flex:1">
-            <b style="font-size:13px">آزمایش در محل</b>
-            <p class="tiny muted">نمونه‌گیری در خانه، بدون مراجعه به آزمایشگاه.</p>
-          </div>
-          <button class="btn btn--sm" data-action="service" data-id="labs">درخواست</button>
-        </div>
-      </div>`;
-  }
-
-  /* داروها */
-  const taken = getTakenMeds();
   return `
-    ${sectionHead('داروهای فعال', `${fa(medicines.length)} دارو`, 'افزودن', 'add-med')}
+    ${sectionHead('نوبت‌های پیش‌رو', `${fa(upcoming.length)} نوبت فعال`)}
     <div class="stack-3">
-      ${medicines
-        .map((m) => {
-          const isTaken = !!taken[m.id];
-          return `<article class="med-card ${isTaken ? 'med-card--taken' : ''}">
-            <div class="med-card__top">
-              <span class="med-card__icon">${icon(isTaken ? 'check-circle' : 'pill', 19)}</span>
-              <div class="med-card__title">
-                <b>${esc(m.name)}</b>
-                <small>${esc(m.dose)} · ${esc(m.repeat)}</small>
-              </div>
-              <span class="med-card__time">${esc(m.time)}</span>
-            </div>
-            <div class="med-card__foot">
-              <span>${icon('info', 13)} ${esc(m.instruction)}</span>
-              <button class="link" data-med-toggle="${m.id}">${isTaken ? 'مصرف شد ✓' : 'علامت‌گذاری مصرف'}</button>
-            </div>
-            ${m.remaining <= 7 ? `<span class="badge badge--warn">${icon('alert', 12)} ${fa(m.remaining)} عدد باقی مانده — تمدید نسخه</span>` : ''}
-          </article>`;
-        })
-        .join('')}
+      ${upcoming.length
+        ? upcoming
+            .map((v) => {
+              const d = doctors.find((x) => x.id === v.doctorId) || doctors[0];
+              const live = v.type === 'video'
+                ? `<button class="btn btn--soft btn--sm" style="flex:1" data-action="open-video" data-id="${v.id}">${icon('video', 15)} ورود به ویزیت آنلاین</button>`
+                : '';
+              return appointmentCard(v, d, live);
+            })
+            .join('')
+        : `<div class="empty"><div class="empty__icon">${icon('calendar', 22)}</div><b>نوبت فعالی نیست</b><p>می‌توانید همین حالا نوبت جدید بگیرید.</p><button class="btn btn--sm" data-action="goto-doctors">رزرو نوبت</button></div>`}
     </div>
-    ${notice('یادآور دارو فقط وقتی این صفحه باز است در مرورگر کار می‌کند و جایگزین دستور پزشک نیست.', 'info')}
+    ${past.length ? `<div class="section">${sectionHead('لغو‌شده', 'سوابق لغو')}<div class="stack-3">${past
+      .map((v) => appointmentCard(v, doctors.find((x) => x.id === v.doctorId) || doctors[0], { compact: true }))
+      .join('')}</div></div>` : ''}
   `;
 }
 
-/* ---------- صفحهٔ جزئیات نوبت ---------- */
+/* ---------- سوابق ---------- */
+function recordsTab() {
+  const kinds = {
+    lab: { label: 'آزمایش', icon: 'flask', tone: 'tone-aqua' },
+    visit: { label: 'ویزیت', icon: 'stethoscope', tone: 'tone-teal' },
+    imaging: { label: 'تصویربرداری', icon: 'activity', tone: 'tone-indigo' },
+  };
+  return `
+    ${sectionHead('سوابق پزشکی', `${fa(records.length)} مورد`)}
+    <div class="list">
+      ${records
+        .map((r) => {
+          const k = kinds[r.kind] || kinds.visit;
+          return `<button class="row" data-record="${r.id}">
+            <span class="row__icon ${k.tone}">${icon(k.icon, 19)}</span>
+            <span class="row__main">
+              <b>${esc(r.title)}</b>
+              <small>${formatDate(r.date.jy, r.date.jm, r.date.jd)} · ${esc(r.doctor)}</small>
+            </span>
+            <span class="row__end badge">${k.label} ${icon('chevron_left', 14)}</span>
+          </button>`;
+        })
+        .join('')}
+    </div>
+    <div class="section">
+      <div class="card card--mint" style="display:flex;gap:12px;align-items:center">
+        <span class="row__icon" style="background:#fff">${icon('flask', 19)}</span>
+        <div style="flex:1">
+          <b style="font-size:13px">آزمایش در محل</b>
+          <p class="tiny muted">نمونه‌گیری در خانه، بدون مراجعه به آزمایشگاه.</p>
+        </div>
+        <button class="btn btn--sm" data-action="service" data-id="labs">درخواست</button>
+      </div>
+    </div>`;
+}
+
+/* ---------- داروها ---------- */
+function medsTab() {
+  const schedule = todaySchedule();
+  const next = nextDose();
+  const on = remindersOn();
+  const permission = notificationPermission();
+  const adherence = adherenceToday();
+
+  return `
+    ${sectionHead('لوحهٔ دارو', 'برنامهٔ امروز', 'افزودن', 'add-med')}
+
+    ${next
+      ? `<div class="reminder">
+          <span class="reminder__pulse">${icon('bell', 19)}</span>
+          <div class="reminder__copy">
+            <b>دوز بعدی: ${esc(next.name)}</b>
+            <small>${prettyTime(next.time)} · ${esc(next.dose)} — ${repeatLabel(next.repeat)}</small>
+          </div>
+          <button class="btn btn--sm" data-action="take-next" data-id="${next.id}">${icon('check', 15)} مصرف شد</button>
+        </div>`
+      : `<div class="card card--mint" style="display:flex;gap:12px;align-items:center">
+          <span class="row__icon" style="background:#fff;color:var(--ok)">${icon('check-circle', 19)}</span>
+          <div style="flex:1"><b style="font-size:12px">همهٔ دوزهای امروز انجام شد</b>
+          <p class="tiny muted">${fa(adherence.done)} از ${fa(adherence.total)} دوز</p></div>
+        </div>`}
+
+    <div class="card card--flat" style="margin-top:10px;display:grid;gap:10px">
+      <div class="inline" style="justify-content:space-between">
+        <b style="font-size:12px">یادآور مرورگر</b>
+        <button class="chip-toggle" data-action="toggle-reminders" aria-pressed="${on}">
+          ${icon(on ? 'bell' : 'bell', 13)} ${on ? 'فعال' : 'خاموش'}
+        </button>
+      </div>
+      <p class="tiny muted" style="line-height:1.8">
+        ${permission === 'granted'
+          ? 'اعلان مرورگر مجاز است؛ در زمان هر دوز یک اعلان دریافت می‌کنید. یادآور فقط تا زمانی که این صفحه باز است کار می‌کند.'
+          : permission === 'denied'
+            ? 'اعلان مرورگر مسدود شده است. برای فعال‌سازی، از تنظیمات مرورگر اجازهٔ اعلان را بدهید؛ تا آن زمان یادآور به‌صورت پیام درون‌برنامه‌ای نمایش داده می‌شود.'
+            : permission === 'unsupported'
+              ? 'مرورگر شما اعلان را پشتیبانی نمی‌کند؛ یادآور به‌صورت پیام درون‌برنامه‌ای نمایش داده می‌شود.'
+              : 'برای دریافت اعلان در زمان مصرف دارو، اجازهٔ اعلان را فعال کنید.'}
+      </p>
+      ${permission === 'default' ? `<button class="btn btn--soft btn--sm" data-action="enable-notifications">${icon('bell', 15)} فعال‌سازی اعلان</button>` : ''}
+      <button class="btn btn--ghost btn--sm" data-action="test-reminder">${icon('sparkle', 15)} آزمایش یادآور</button>
+    </div>
+
+    <div class="stack-3" style="margin-top:12px">
+      ${schedule.length
+        ? schedule.map(medCard).join('')
+        : emptyState({
+            iconName: 'pill',
+            title: 'دارویی ثبت نشده',
+            body: 'داروهای خود را اضافه کنید تا برنامهٔ مصرف و یادآور ساخته شود.',
+            actionLabel: 'افزودن دارو',
+            action: 'add-med',
+          })}
+    </div>
+
+    ${notice('یادآور دارو ابزار کمکی است و جایگزین دستور پزشک نیست. دوز یا زمان مصرف را بدون مشورت تغییر ندهید.', 'info')}
+  `;
+}
+
+function medCard(m) {
+  const isTaken = takenToday(m.id);
+  return `<article class="med-card ${isTaken ? 'med-card--taken' : ''}">
+    <div class="med-card__top">
+      <span class="med-card__icon">${icon(isTaken ? 'check-circle' : 'pill', 19)}</span>
+      <div class="med-card__title">
+        <b>${esc(m.name)}</b>
+        <small>${esc(m.dose)} · ${repeatLabel(m.repeat)}</small>
+      </div>
+      <span class="med-card__time">${prettyTime(m.time)}</span>
+    </div>
+    <div class="med-card__foot">
+      <span>${icon('info', 13)} ${esc(m.instruction)}</span>
+      <button class="link" data-med-toggle="${m.id}">${isTaken ? 'مصرف شد ✓' : 'علامت‌گذاری مصرف'}</button>
+    </div>
+    ${m.remaining <= 7 ? `<span class="badge badge--warn">${icon('alert', 12)} ${fa(m.remaining)} عدد باقی مانده — تمدید نسخه</span>` : ''}
+    <div class="inline" style="justify-content:space-between">
+      <span class="tiny muted">${m.duration ? `دورهٔ ${esc(m.duration)}` : ''}</span>
+      <button class="link tiny" data-med-delete="${m.id}" style="color:var(--ink-400)">${icon('file', 12)} حذف دارو</button>
+    </div>
+  </article>`;
+}
+
+/* ---------- جزئیات نوبت ---------- */
 export function visitDetailPage({ id }) {
   const visit = getVisits().find((v) => v.id === id);
   if (!visit) return emptyState({ iconName: 'alert', title: 'نوبت پیدا نشد', body: 'این نوبت حذف شده یا وجود ندارد.', actionLabel: 'بازگشت', action: 'back' });
@@ -191,15 +274,17 @@ export function visitDetailPage({ id }) {
 
       ${visit.note ? `<div class="card card--flat" style="margin-top:10px"><b style="font-size:12px">توضیح شما</b><p class="tiny muted" style="margin-top:4px">${esc(visit.note)}</p></div>` : ''}
 
-      <div style="display:flex;gap:8px;margin-top:14px">
-        <button class="btn btn--soft" style="flex:1" data-appt-action="reschedule" data-id="${visit.id}">${icon('calendar', 16)} تغییر زمان</button>
-        ${cancelled ? '' : `<button class="btn btn--danger" style="flex:.8" data-action="cancel-visit" data-id="${visit.id}">${icon('alert', 16)} لغو نوبت</button>`}
-      </div>
+      ${cancelled ? '' : `<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        ${visit.type === 'video' ? `<button class="btn btn--soft" style="flex:1" data-action="open-video" data-id="${visit.id}">${icon('video', 16)} اتاق ویزیت</button>` : ''}
+        <button class="btn btn--soft" style="flex:1" data-action="open-chat" data-id="${visit.id}">${icon('message', 16)} گفت‌وگو</button>
+        <button class="btn btn--ghost" style="flex:.8" data-appt-action="reschedule" data-id="${visit.id}">${icon('calendar', 16)} تغییر زمان</button>
+        <button class="btn btn--danger" style="flex:.8" data-action="cancel-visit" data-id="${visit.id}">${icon('alert', 16)} لغو</button>
+      </div>`}
     </div>
   `;
 }
 
-/* ---------- صفحهٔ تأیید رزرو ---------- */
+/* ---------- تأیید رزرو ---------- */
 export function successPage({ id }) {
   const visit = getVisits().find((v) => v.id === id);
   const doctor = visit ? doctors.find((d) => d.id === visit.doctorId) || doctors[0] : doctors[0];
@@ -223,13 +308,14 @@ export function successPage({ id }) {
         <small class="tiny muted">${esc(doctor.room)}</small></div>
       </div>` : ''}
       <div class="stack" style="margin-top:14px">
-        <button class="btn btn--block" data-action="goto-appointments">${icon('calendar', 17)} مشاهدهٔ نوبت‌های من</button>
+        ${visit?.type === 'video' ? `<button class="btn btn--block" data-action="open-video" data-id="${visit.id}">${icon('video', 17)} ورود به اتاق ویزیت</button>` : ''}
+        <button class="btn ${visit?.type === 'video' ? 'btn--ghost' : ''} btn--block" data-action="goto-appointments">${icon('calendar', 17)} مشاهدهٔ نوبت‌های من</button>
         <button class="btn btn--ghost btn--block" data-action="goto-home">بازگشت به خانه</button>
       </div>
     </div>`;
 }
 
-/* ---------- صفحهٔ جزئیات گزارش ---------- */
+/* ---------- جزئیات گزارش ---------- */
 export function recordDetailPage({ id }) {
   const r = records.find((x) => x.id === id);
   if (!r) return emptyState({ iconName: 'alert', title: 'گزارش پیدا نشد', body: 'این گزارش در دسترس نیست.', actionLabel: 'بازگشت', action: 'back' });

@@ -48,6 +48,9 @@ const PATHS = {
   repeat: '<path d="M4 11V9a3.5 3.5 0 0 1 3.5-3.5H19"/><path d="m16.5 2.8 2.7 2.7-2.7 2.7"/><path d="M20 13v2a3.5 3.5 0 0 1-3.5 3.5H5"/><path d="m7.5 21.2-2.7-2.7 2.7-2.7"/>',
   reward: '<path d="M8 3.5h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5H5.5a2.5 2.5 0 0 0 2.6 3.4M16 5h2.5A2.5 2.5 0 0 1 15.9 8.4"/><path d="M12 11.7v4M8.8 20.5h6.4l-.8-3.2H9.6z"/>',
   wallet: '<rect x="3.2" y="6" width="17.6" height="13" rx="3"/><path d="M3.2 10h17.6"/><circle cx="16.8" cy="14.6" r="1.3" fill="currentColor" stroke="none"/>',
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>',
+  send: '<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.6 18-3.9-7.5L3 9.6z"/>',
+  mic: '<rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>',
   truck: '<path d="M2.8 17V7h10v10"/><path d="M12.8 10.5h4.4L21 14v3"/><circle cx="6.8" cy="18.2" r="1.9"/><circle cx="17" cy="18.2" r="1.9"/>',
 };
 

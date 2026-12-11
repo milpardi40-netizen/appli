@@ -7,6 +7,7 @@ import { esc, fa, faNum, formatDate, relativeDay, todayJalali } from '../utils.j
 import { doctorCard, sectionHead, emptyState, ring } from '../components.js';
 import { doctors, healthMetrics, services } from '../data.js';
 import { getVisits, isCancelled } from '../state.js';
+import { nextDose, prettyTime, adherenceToday } from '../meds.js';
 
 const QUICK = [
   { id: 'doctors', label: 'پزشکان', icon: 'stethoscope', tone: 'tone-teal' },
@@ -44,6 +45,8 @@ export function homePage() {
         ).join('')}
       </div>
     </section>
+
+    ${reminderCard()}
 
     <section class="section">
       ${sectionHead('نوبت پیش‌رو', 'برنامهٔ نزدیک‌ترین ویزیت شما', 'همهٔ نوبت‌ها', 'goto-appointments')}
@@ -106,6 +109,31 @@ export function homePage() {
   `;
 }
 
+function reminderCard() {
+  const next = nextDose();
+  const adh = adherenceToday();
+  if (!next) {
+    if (!adh.total) return '';
+    return `<section class="section" style="margin-top:14px">
+      <div class="card card--mint" style="display:flex;gap:12px;align-items:center">
+        <span class="row__icon" style="background:#fff;color:var(--ok)">${icon('check-circle', 19)}</span>
+        <div style="flex:1"><b style="font-size:12px">داروهای امروز کامل مصرف شد</b>
+        <p class="tiny muted">${fa(adh.done)} از ${fa(adh.total)} دوز</p></div>
+      </div>
+    </section>`;
+  }
+  return `<section class="section" style="margin-top:14px">
+    <div class="reminder">
+      <span class="reminder__pulse">${icon('bell', 19)}</span>
+      <div class="reminder__copy">
+        <b>یادآور دارو: ${esc(next.name)}</b>
+        <small>${prettyTime(next.time)} · ${esc(next.dose)}</small>
+      </div>
+      <button class="btn btn--sm" data-action="take-next" data-id="${next.id}">${icon('check', 15)} مصرف</button>
+    </div>
+  </section>`;
+}
+
 function upcomingCard(visit) {
   const doctor = doctors.find((d) => d.id === visit.doctorId) || doctors[0];
   return `<article class="appt-card">
@@ -129,6 +157,7 @@ function upcomingCard(visit) {
       <div><span>نوع</span><b>${visit.type === 'video' ? 'ویدیویی' : visit.type === 'follow' ? 'پیگیری' : 'حضوری'}</b></div>
     </div>
     <div class="appt-card__actions">
+      ${visit.type === 'video' ? `<button class="btn btn--sm" style="flex:.9" data-action="open-video" data-id="${visit.id}">${icon('video', 15)} ورود به ویزیت</button>` : ''}
       <button class="btn btn--soft btn--sm" style="flex:1" data-appt-action="detail" data-id="${visit.id}">${icon('file', 15)} جزئیات نوبت</button>
       <button class="btn btn--sm" style="flex:.8" data-appt-action="reschedule" data-id="${visit.id}">${icon('calendar', 15)} تغییر زمان</button>
     </div>

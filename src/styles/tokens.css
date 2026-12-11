@@ -98,3 +98,83 @@
   /* --- لمس --- */
   --tap: 44px;
 }
+
+
+/* ============================================================
+   تم تاریک — بازتعریف توکن‌ها (بدون تکرار استایل کامپوننت‌ها)
+   ============================================================ */
+[data-theme='dark'] {
+  --teal-900: #05222c;
+  --teal-800: #0a4a60;
+  --teal-700: #2f9ec0;
+  --teal-600: #45b4d4;
+  --teal-500: #63c6e2;
+  --teal-300: #2b6c7e;
+  --teal-100: #163d4a;
+  --aqua-500: #48c2b8;
+  --aqua-300: #2f7f79;
+  --aqua-100: #123f3d;
+
+  --surface: #10262e;
+  --surface-sunken: #0c1e25;
+  --surface-mint: #14323c;
+  --surface-page: #0a1a20;
+
+  --ink-900: #eaf4f7;
+  --ink-700: #c3d6dc;
+  --ink-500: #93aab2;
+  --ink-400: #7b939b;
+
+  --line: #1d3a44;
+  --line-strong: #2a4d59;
+
+  --ok: #4dc39c;
+  --ok-soft: #123c31;
+  --warn: #e0b072;
+  --warn-soft: #3a2c17;
+  --danger: #f08d78;
+  --danger-soft: #3d1f1a;
+  --star: #e9bb62;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 14px 34px rgba(0, 0, 0, 0.44);
+  --shadow-brand: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --ring: 0 0 0 3px rgba(99, 198, 226, 0.34);
+}
+
+/* حالت تاریک: میان‌بر «سیستم» روی <html> */
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    --teal-900: #05222c;
+    --teal-800: #0a4a60;
+    --teal-700: #2f9ec0;
+    --teal-600: #45b4d4;
+    --teal-500: #63c6e2;
+    --teal-300: #2b6c7e;
+    --teal-100: #163d4a;
+    --aqua-500: #48c2b8;
+    --aqua-300: #2f7f79;
+    --aqua-100: #123f3d;
+    --surface: #10262e;
+    --surface-sunken: #0c1e25;
+    --surface-mint: #14323c;
+    --surface-page: #0a1a20;
+    --ink-900: #eaf4f7;
+    --ink-700: #c3d6dc;
+    --ink-500: #93aab2;
+    --ink-400: #7b939b;
+    --line: #1d3a44;
+    --line-strong: #2a4d59;
+    --ok: #4dc39c;
+    --ok-soft: #123c31;
+    --warn: #e0b072;
+    --warn-soft: #3a2c17;
+    --danger: #f08d78;
+    --danger-soft: #3d1f1a;
+    --star: #e9bb62;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow-2: 0 14px 34px rgba(0, 0, 0, 0.44);
+    --shadow-brand: 0 8px 20px rgba(0, 0, 0, 0.4);
+    --ring: 0 0 0 3px rgba(99, 198, 226, 0.34);
+  }
+}

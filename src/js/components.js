@@ -6,7 +6,7 @@ import { icon } from './icons.js';
 import { esc, fa, faNum, formatDate, relativeDay, todayJalali, monthName, monthLength, dateKey, toGregorian } from './utils.js';
 
 /* ---------- نوار بالای صفحهٔ منزل ---------- */
-export function homeAppbar(user, unread, onNotifications) {
+export function homeAppbar(user, unread, theme = 'light') {
   return `<header class="appbar" id="appbar">
     <img class="appbar__avatar" src="${user.avatar}" alt="">
     <div class="appbar__hello">
@@ -14,6 +14,7 @@ export function homeAppbar(user, unread, onNotifications) {
       <b>امروز حالتون چطوره؟</b>
     </div>
     <div class="appbar__actions">
+      <button class="icon-btn" data-action="cycle-theme" aria-label="تغییر تم" title="تغییر تم روشن/تاریک">${icon(theme === 'dark' ? 'moon' : 'sun', 20)}</button>
       <button class="icon-btn" data-action="notifications" aria-label="اعلان‌ها" id="notifBtn">
         ${icon('bell', 21)}
         ${unread ? '<span class="icon-btn__dot"></span>' : ''}
@@ -100,7 +101,8 @@ export function doctorCard(doctor) {
 
 /* ---------- کارت نوبت ---------- */
 export function appointmentCard(visit, doctor, options = {}) {
-  const { compact = false } = options;
+  const compact = options === true || options.compact === true;
+  const extra = typeof options === 'string' ? options : '';
   const statusMap = {
     confirmed: { cls: '', label: 'تأییدشده' },
     pending: { cls: 'badge--warn', label: 'در انتظار تأیید' },
@@ -130,6 +132,7 @@ export function appointmentCard(visit, doctor, options = {}) {
       <div><span>مانده</span><b>${relativeDay(visit.date.jy, visit.date.jm, visit.date.jd)}</b></div>
     </div>
     ${compact ? '' : `<div class="appt-card__actions">
+      ${extra}
       <button class="btn btn--soft btn--sm" style="flex:1" data-appt-action="reschedule" data-id="${visit.id}">${icon('calendar', 15)} تغییر زمان</button>
       <button class="btn btn--ghost btn--sm" style="flex:1" data-appt-action="detail" data-id="${visit.id}">${icon('file', 15)} جزئیات</button>
     </div>`}

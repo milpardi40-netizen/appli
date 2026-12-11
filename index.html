@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#0e6e8c">
 <meta name="description" content="کورا‌هلث — همراه هوشمند سلامت شما: رزرو نوبت، پروندهٔ سلامت، داروها و پیگیری وضعیت.">
 <title>کورا‌هلث — همراه هوشمند سلامت</title>
+<script>
+/* تم را پیش از رنگ‌آمیزی اعمال کن تا پرش رنگ نداشته باشیم */
+(function () {
+  try {
+    var t = JSON.parse(localStorage.getItem('cura.theme')) || 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="/public/images/logo.svg">
 <link rel="preload" href="/public/fonts/vazirmatn-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/public/fonts/vazirmatn-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +66,10 @@
     <div class="notes-panel__card">
       <b>۵ صفحهٔ پیاده‌شده</b>
       <p>منزل، پزشکان، رزرو نوبت، سلامت من، پروفایل — به‌همراه تب خدمات.</p>
+    </div>
+    <div class="notes-panel__card">
+      <b>تازه در این نسخه</b>
+      <p>اتاق ویزیت ویدیویی، گفت‌وگو با پزشک، یادآور واقعی دارو با اعلان مرورگر و حالت تاریک.</p>
     </div>
     <div class="notes-panel__card">
       <b>نکتهٔ حریم خصوصی</b>

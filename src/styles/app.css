@@ -298,3 +298,42 @@ a { color: var(--teal-700); text-decoration: none; }
   .device__home { display: none; }
   .app { border-radius: 0; }
 }
+
+/* ---------- تم تاریک: قاب دستگاه و صحنه ---------- */
+[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 0%, #0d2730 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 88% 6%, #0b2a2a 0%, transparent 58%),
+    #07161b;
+}
+[data-theme='dark'] .brand-panel__features li,
+[data-theme='dark'] .notes-panel__card {
+  background: rgba(18, 46, 56, 0.7);
+  border-color: var(--line);
+}
+[data-theme='dark'] .brand-panel__mark { background: linear-gradient(150deg, #17455a, #06202a); }
+[data-theme='dark'] .brand-panel__quote { background: linear-gradient(140deg, #123c4d, #061c25); }
+[data-theme='dark'] .device {
+  background: #050f13;
+  box-shadow: 0 0 0 2px #17343f, 0 0 0 7px #1b2c33, 0 34px 80px rgba(0, 0, 0, 0.6);
+}
+[data-theme='dark'] .device::before { background: #02090c; }
+[data-theme='dark'] .device__home { background: #9fb7bd; opacity: 0.35; }
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] body {
+    background:
+      radial-gradient(ellipse 60% 40% at 12% 0%, #0d2730 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 88% 6%, #0b2a2a 0%, transparent 58%),
+      #07161b;
+  }
+  [data-theme='system'] .brand-panel__features li,
+  [data-theme='system'] .notes-panel__card { background: rgba(18, 46, 56, 0.7); border-color: var(--line); }
+  [data-theme='system'] .brand-panel__mark { background: linear-gradient(150deg, #17455a, #06202a); }
+  [data-theme='system'] .brand-panel__quote { background: linear-gradient(140deg, #123c4d, #061c25); }
+  [data-theme='system'] .device {
+    background: #050f13;
+    box-shadow: 0 0 0 2px #17343f, 0 0 0 7px #1b2c33, 0 34px 80px rgba(0, 0, 0, 0.6);
+  }
+  [data-theme='system'] .device::before { background: #02090c; }
+  [data-theme='system'] .device__home { background: #9fb7bd; opacity: 0.35; }
+}

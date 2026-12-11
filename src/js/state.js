@@ -23,6 +23,10 @@ export const state = {
   doctorSort: 'all',
   recordsTab: 'all',
   lastAppt: null,
+  /* پشتهٔ صفحه‌ها برای بازگشت طبیعی */
+  stack: [],
+  chatTyping: false,
+  currentVisitId: null,
 };
 
 /* نوبت‌ها: دادهٔ نمونه + نوبت‌های ذخیره‌شده در مرورگر */
@@ -80,22 +84,25 @@ export function emit() {
 export function setTab(tab) {
   state.tab = tab;
   state.screen = null;
+  state.stack = [];
   emit();
 }
 
 export function goTab(tab, screen = null) {
   state.tab = tab;
-  state.screen = screen;
+  state.screen = screen || null;
+  state.stack = [];
   emit();
 }
 
 export function openScreen(name, params = {}) {
+  if (state.screen) state.stack.push(state.screen);
   state.screen = { name, params };
   emit();
 }
 
 export function closeScreen() {
-  state.screen = null;
+  state.screen = state.stack.pop() || null;
   emit();
 }
 

@@ -8,7 +8,7 @@ import { homeAppbar, pagebar, tabbar } from './components.js';
 import { notifications, user as seedUser } from './data.js';
 import {
   state, subscribe, setTab, goTab, openScreen, back, setBooking, startBooking,
-  cancelVisit, toggleMedTaken, emit, getVisits,
+  cancelVisit, emit, getVisits,
 } from './state.js';
 import { homePage } from './pages/home.js';
 import { doctorsPage, doctorList } from './pages/doctors.js';
@@ -16,6 +16,13 @@ import { bookingPage, handleBookingAction } from './pages/booking.js';
 import { healthPage, visitDetailPage, successPage, recordDetailPage } from './pages/health.js';
 import { profilePage, editProfilePage } from './pages/profile.js';
 import { servicesPage, serviceDetailPage } from './pages/services.js';
+import { videoRoomPage, chatPage, visitSummaryPage, sendMessage, callState, setCallState, clearChat } from './pages/visit.js';
+import { initTheme, getTheme, setTheme, THEMES } from './theme.js';
+import {
+  getMeds, todaySchedule, takenToday, toggleTaken, addMed, removeMed, prettyTime,
+  remindersOn, setRemindersOn, checkDue, armReminders,
+  sendNotification, notificationPermission, requestNotificationPermission,
+} from './meds.js';
 
 const view = document.getElementById('view');
 const appbarSlot = document.getElementById('appbar-slot');
@@ -31,6 +38,9 @@ const SCREENS = {
   'service-detail': { render: serviceDetailPage, title: 'خدمات', tab: 'services' },
   'notifications': { render: notificationsPage, title: 'اعلان‌ها', tab: 'home' },
   'appointments': { render: appointmentsPage, title: 'نوبت‌های من', tab: 'health' },
+  'video-room': { render: videoRoomPage, title: 'ویزیت آنلاین', tab: 'health' },
+  'chat': { render: chatPage, title: 'گفت‌وگو با پزشک', tab: 'health' },
+  'visit-summary': { render: visitSummaryPage, title: 'خلاصهٔ ویزیت', tab: 'health' },
 };
 
 const TAB_VIEWS = {
@@ -93,7 +103,8 @@ function homeBar() {
   const unread = notifications.some((n) => n.unread && !store.read('notifRead', []).includes(n.id));
   return homeAppbar(
     { firstName: fullName.split(' ')[0], avatar: saved.avatar || seedUser.avatar },
-    unread
+    unread,
+    getTheme()
   );
 }
 
@@ -108,12 +119,14 @@ function staticBar(tab) {
   const t = titles[tab] || titles.doctors;
   // پزشکان زیرمجموعهٔ منزل است؛ دکمهٔ بازگشت لازم دارد
   const withBack = tab === 'doctors';
+  const theme = getTheme();
   return `<header class="pagebar" id="appbar" style="padding-bottom:10px">
     ${withBack ? `<button class="icon-btn" data-action="goto-home" aria-label="بازگشت به خانه">${icon('arrow_right', 21)}</button>` : ''}
     <div style="flex:1;min-width:0">
       <h1 style="margin:0;font-size:18px;font-weight:800">${t.title}</h1>
       <span class="pagebar__sub">${t.sub}</span>
     </div>
+    ${tab === 'profile' ? `<button class="icon-btn" data-action="cycle-theme" aria-label="تغییر تم">${icon(theme === 'dark' ? 'moon' : 'sun', 20)}</button>` : ''}
   </header>`;
 }
 
@@ -244,8 +257,38 @@ document.addEventListener('click', (e) => {
 
   const medToggle = e.target.closest('[data-med-toggle]');
   if (medToggle) {
-    toggleMedTaken(medToggle.dataset.medToggle);
-    toast('وضعیت مصرف دارو به‌روز شد');
+    toggleTaken(medToggle.dataset.medToggle);
+    toast(takenToday(medToggle.dataset.medToggle) ? 'مصرف ثبت شد' : 'علامت مصرف برداشته شد');
+    return;
+  }
+
+  const medDelete = e.target.closest('[data-med-delete]');
+  if (medDelete) {
+    removeMed(medDelete.dataset.medDelete);
+    toast('دارو حذف شد', 'warn');
+    return;
+  }
+
+  const callBtn = e.target.closest('[data-call]');
+  if (callBtn) {
+    const which = callBtn.dataset.call;
+    if (which === 'end') {
+      const seconds = stopCallTimer();
+      setCallState({ connected: false, seconds: 0 });
+      const visit = getVisits()[0];
+      openScreen('visit-summary', { id: visit?.id, seconds });
+      return;
+    }
+    const current = callState();
+    setCallState({ [which]: !current[which] });
+    emit();
+    return;
+  }
+
+  const quick = e.target.closest('[data-quick]');
+  if (quick) {
+    const input = document.getElementById('chatInput');
+    if (input) { input.value = quick.dataset.quick; input.focus(); }
     return;
   }
 
@@ -381,18 +424,104 @@ function handleAction(el) {
     sheet(`
       <h2>افزودن دارو</h2>
       <div class="stack-3">
-        <div class="field"><label for="m-name">نام دارو</label><input id="m-name" placeholder="مثلاً قرص متفورمین ۵۰۰"></div>
+        <div class="field"><label for="m-name">نام دارو</label><input id="m-name" placeholder="مثلاً قرص متفورمین ۵۰۰" required></div>
         <div class="field"><label for="m-dose">دوز هر نوبت</label><input id="m-dose" placeholder="۱ قرص"></div>
         <div class="field"><label for="m-time">ساعت مصرف</label><input id="m-time" type="time" value="08:00"></div>
-        <button class="btn btn--block" data-action="save-med">${icon('check', 17)} ذخیرهٔ دارو</button>
+        <div class="field"><label for="m-repeat">تکرار</label>
+          <select id="m-repeat">
+            <option value="daily">هر روز</option>
+            <option value="alternate">یک روز در میان</option>
+            <option value="weekly">هفته‌ای یک‌بار</option>
+          </select>
+        </div>
+        <div class="field"><label for="m-duration">مدت دوره</label><input id="m-duration" placeholder="مثلاً ۳۰ روز"></div>
+        <div class="field"><label for="m-instruction">توضیح مصرف</label><input id="m-instruction" placeholder="پس از غذا همراه با آب"></div>
+        <button class="btn btn--block" data-action="save-med">${icon('check', 17)} ذخیره و فعال‌سازی یادآور</button>
       </div>`);
     return;
   }
   if (action === 'save-med') {
     const name = document.getElementById('m-name')?.value?.trim();
+    const time = document.getElementById('m-time')?.value;
     if (!name) { toast('نام دارو را وارد کنید', 'warn'); return; }
+    if (!time) { toast('ساعت مصرف را انتخاب کنید', 'warn'); return; }
+    const med = addMed({
+      name,
+      dose: document.getElementById('m-dose')?.value?.trim(),
+      time,
+      repeat: document.getElementById('m-repeat')?.value || 'daily',
+      duration: document.getElementById('m-duration')?.value?.trim(),
+      instruction: document.getElementById('m-instruction')?.value?.trim(),
+    });
     closeSheet();
-    toast('دارو افزوده شد (نمایشی)');
+    toast(`«${med.name}» در ساعت ${prettyTime(med.time)} یادآوری می‌شود`);
+    return;
+  }
+  if (action === 'take-next') {
+    toggleTaken(el.dataset.id);
+    toast('دوز مصرف‌شده ثبت شد');
+    return;
+  }
+  if (action === 'toggle-reminders') {
+    const next = !remindersOn();
+    setRemindersOn(next);
+    toast(next ? 'یادآور دارو فعال شد' : 'یادآور دارو خاموش شد', next ? 'ok' : 'warn');
+    return;
+  }
+  if (action === 'enable-notifications') {
+    requestNotificationPermission().then((res) => {
+      if (res === 'granted') toast('اعلان مرورگر فعال شد');
+      else if (res === 'denied') toast('اجازهٔ اعلان داده نشد؛ یادآور درون‌برنامه‌ای فعال است', 'warn');
+      else toast('مرورگر از اعلان پشتیبانی نمی‌کند', 'warn');
+    });
+    return;
+  }
+  if (action === 'test-reminder') {
+    fireReminder([{ name: 'قرص نمونه', dose: '۱ عدد', time: '08:00' }]);
+    return;
+  }
+  if (action === 'cycle-theme') {
+    const order = THEMES.map((t) => t.id);
+    const next = order[(order.indexOf(getTheme()) + 1) % order.length];
+    setTheme(next);
+    toast(`تم ${THEMES.find((t) => t.id === next).label} فعال شد`);
+    return;
+  }
+  if (action === 'set-theme') {
+    const next = el.dataset.themeId || el.dataset.theme;
+    setTheme(next);
+    toast(`تم ${THEMES.find((t) => t.id === next).label} فعال شد`);
+    emit();
+    return;
+  }
+  if (action === 'switch-tab') {
+    state.healthTab = el.dataset.htab;
+    emit();
+    return;
+  }
+  if (action === 'open-video') { openScreen('video-room', { id: el.dataset.id }); return; }
+  if (action === 'open-chat') { state.currentVisitId = el.dataset.id; openScreen('chat', { id: el.dataset.id }); return; }
+  if (action === 'join-call') {
+    setCallState({ connected: true, seconds: 0 });
+    startCallTimer();
+    toast('ویزیت آغاز شد');
+    emit();
+    return;
+  }
+  if (action === 'end-call') {
+    const seconds = stopCallTimer();
+    setCallState({ connected: false, seconds: 0 });
+    openScreen('visit-summary', { id: el.dataset.id, seconds });
+    return;
+  }
+  if (action === 'clear-chat') {
+    clearChat(el.dataset.id);
+    toast('گفت‌وگو پاک شد', 'warn');
+    return;
+  }
+  if (action === 'mark-all-meds') {
+    todaySchedule().forEach((m) => { if (!takenToday(m.id)) toggleTaken(m.id); });
+    toast('همهٔ دوزهای امروز ثبت شد');
     return;
   }
   if (action === 'save-profile') {
@@ -474,15 +603,56 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 15000);
 
+/* ---------- گفت‌وگو ---------- */
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'chatForm') {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    if (input && sendMessage(input.value)) input.value = '';
+  }
+});
+
+/* ---------- زمان‌سنج تماس ---------- */
+let callTimer = null;
+function startCallTimer() {
+  if (callTimer) return;
+  callTimer = setInterval(() => {
+    const c = callState();
+    if (!c.connected) return;
+    setCallState({ seconds: c.seconds + 1 });
+    const label = document.getElementById('callTimer');
+    if (label) {
+      const s = c.seconds + 1;
+      label.textContent = `${fa(String(Math.floor(s / 60)).padStart(2, '0'))}:${fa(String(s % 60).padStart(2, '0'))}`;
+    }
+  }, 1000);
+}
+function stopCallTimer() {
+  const seconds = callState().seconds;
+  if (callTimer) { clearInterval(callTimer); callTimer = null; }
+  return seconds;
+}
+
+/* ---------- یادآور دارو ---------- */
+function fireReminder(meds) {
+  const names = meds.map((m) => m.name).join('، ');
+  toast(`یادآور دارو: ${names} — همین حالا مصرف کنید`, 'warn');
+  sendNotification('یادآور دارو | کورا‌هلث', `${names} در ساعت ${prettyTime(meds[0].time)}`);
+  if (state.tab === 'health' && (state.healthTab || 'visits') === 'meds') emit();
+}
+
 /* ---------- پر کردن آیکون‌های استاتیک ---------- */
 document.querySelectorAll('[data-icon]').forEach((el) => {
   el.innerHTML = icon(el.dataset.icon, 19);
 });
 
 /* ---------- بوت ---------- */
+initTheme();
 subscribe(render);
 initMonth();
 render();
+startCallTimer();
+armReminders(fireReminder);
 
 /* مسیر از hash: #/doctors , #/booking/d2 */
 function syncFromHash() {
@@ -504,4 +674,4 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* دسترسی برای اشکال‌زدایی */
-window.__cura = { state, render, setTab, goTab };
+window.__cura = { state, render, setTab, goTab, getMeds, todaySchedule, checkDue, fireReminder, addMed, setTheme, getTheme };

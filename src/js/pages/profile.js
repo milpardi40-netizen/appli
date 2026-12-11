@@ -8,6 +8,8 @@ import { sectionHead } from '../components.js';
 import { user } from '../data.js';
 import { getVisits } from '../state.js';
 import { store } from '../utils.js';
+import { THEMES, getTheme } from '../theme.js';
+import { remindersOn, nextDose, prettyTime, notificationPermission } from '../meds.js';
 
 export function profilePage() {
   const saved = store.read('profile', {});
@@ -51,6 +53,39 @@ export function profilePage() {
     </section>
 
     <section class="section">
+      ${sectionHead('ظاهر و یادآورها', 'شخصی‌سازی اپ')}
+      <div class="card card--flat" style="display:grid;gap:12px">
+        <div>
+          <b style="font-size:12px">تم نمایش</b>
+          <p class="tiny muted" style="margin-bottom:8px">حالت تاریک برای استفادهٔ شبانه و صرفه‌جویی باتری.</p>
+          <div class="segment" role="group" aria-label="انتخاب تم">
+            ${THEMES.map(
+              (t) => `<button type="button" data-action="set-theme" data-theme-id="${t.id}"
+                aria-selected="${getTheme() === t.id}" style="display:flex;align-items:center;justify-content:center;gap:6px">
+                ${icon(t.icon, 15)} ${t.label}</button>`
+            ).join('')}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <b style="font-size:12px">یادآور دارو</b>
+            <p class="tiny muted">${nextDose() ? `دوز بعدی ${prettyTime(nextDose().time)}` : 'دوز بعدی برای امروز نمانده'} · ${notificationPermission() === 'granted' ? 'اعلان مجاز' : 'اعلان مرورگر غیرفعال'}</p>
+          </div>
+          <button class="chip-toggle" data-action="toggle-reminders" aria-pressed="${remindersOn()}">
+            ${remindersOn() ? 'فعال' : 'خاموش'}
+          </button>
+        </div>
+        <div class="summary">
+          <div class="summary__row"><span>${icon('bell', 14)} اعلان مرورگر</span>
+            <button class="link" data-action="${notificationPermission() === 'default' ? 'enable-notifications' : 'test-reminder'}">
+              ${notificationPermission() === 'granted' ? 'آزمایش اعلان' : notificationPermission() === 'default' ? 'فعال‌سازی' : 'آزمایش درون‌برنامه'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       ${sectionHead('تنظیمات حساب', 'مدیریت اطلاعات و امنیت')}
       <div class="list">
         ${rows
@@ -75,6 +110,7 @@ export function profilePage() {
         <button class="btn btn--sm" data-setting="support">گفت‌وگو</button>
       </div>
       <button class="btn btn--danger btn--block" style="margin-top:10px" data-setting="logout">${icon('logout', 17)} خروج از حساب</button>
+      <p class="tiny muted" style="text-align:center;margin-top:8px">تم فعلی: ${THEMES.find((t) => t.id === getTheme())?.label || 'روشن'}</p>
       <p class="tiny muted" style="text-align:center;margin-top:10px">کورا‌هلث — نسخهٔ نمایشی ۱٫۰</p>
     </section>
     <div style="height:8px"></div>
