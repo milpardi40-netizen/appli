@@ -45,11 +45,11 @@ a { color: var(--teal-700); text-decoration: none; }
 .stage {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(240px, 300px) minmax(380px, 420px) minmax(230px, 280px);
+  grid-template-columns: minmax(220px, 290px) auto minmax(220px, 270px);
   justify-content: center;
   align-items: start;
-  gap: clamp(20px, 4vw, 64px);
-  padding: clamp(24px, 5vh, 56px) clamp(16px, 4vw, 48px);
+  gap: clamp(18px, 3.4vw, 54px);
+  padding: clamp(18px, 4vh, 40px) clamp(14px, 3vw, 40px);
 }
 
 /* ---------- پنل برند (راست) ---------- */
@@ -191,88 +191,116 @@ a { color: var(--teal-700); text-decoration: none; }
   display: block;
 }
 
-/* ---------- قاب دستگاه (همیشه دیده می‌شود و هم‌مقیاس می‌شود) ---------- */
+/* ============================================================
+   قاب گوشی سامسونگ گلکسی (نسبت تصویر ۹:۱۹٫۵)
+   عرض از ارتفاع صفحه محاسبه می‌شود تا قاب همیشه کامل جا شود.
+   ============================================================ */
 .device {
+  --frame: #101820;
+  --frame-edge: #3b4650;
+  --frame-light: #5b6672;
+  --bezel: 3.2%;
+  --frame-pad: clamp(3px, 0.55vw, 6px);
+
   position: relative;
-  width: 100%;
-  height: min(860px, calc(100vh - 2 * clamp(20px, 4vh, 56px)));
-  min-height: 560px;
-  background: #0d1b21;
-  border-radius: clamp(30px, 5.6vw, 46px);
-  padding: clamp(6px, 1.1vw, 10px);
+  width: min(
+    calc((100vh - 2 * clamp(18px, 4vh, 40px)) * 9 / 19.5),
+    342px,
+    92vw
+  );
+  aspect-ratio: 9 / 19.5;
+  max-height: calc(100vh - 2 * clamp(18px, 4vh, 40px));
+  background: var(--frame);
+  border-radius: clamp(22px, 3.4vw, 30px);
+  padding: var(--frame-pad);
   box-shadow:
-    0 0 0 2px #16333c,
-    0 0 0 clamp(4px, 0.9vw, 7px) #cfdadd,
-    0 34px 80px rgba(13, 42, 51, 0.28);
+    0 0 0 1.5px var(--frame-edge),
+    0 0 0 3.5px #0a1016,
+    0 0 0 4.5px var(--frame-light),
+    0 26px 48px rgba(13, 42, 51, 0.30),
+    0 6px 14px rgba(13, 42, 51, 0.18);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  /* اندازه‌های داخلی قاب متناسب با عرض دستگاه */
-  container-type: inline-size;
+  overflow: visible;
 }
-/* دکمه‌های کناری گوشی */
+
+/* دکمه‌های کناری: پاور و ولوم */
 .device::after {
   content: '';
   position: absolute;
   z-index: 0;
-  inset-inline-start: -3px;
-  top: 22%;
+  right: -3px;
+  top: 17%;
   width: 3px;
-  height: 9%;
-  border-radius: 3px 0 0 3px;
-  background: linear-gradient(to bottom, #9aa8ac, #6d7f84);
-  box-shadow: 0 26px 0 0 #8f9ea2, 0 52px 0 0 #8f9ea2;
+  height: 8%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(to left, var(--frame-light), var(--frame-edge));
+  box-shadow: 0 calc(11% * 3) 0 0 var(--frame-edge), 0 calc(11% * 4.1) 0 0 var(--frame-edge);
 }
-@media (hover: none) { .device::after { display: none; } }
+
+/* دوربین پانچ‌هول وسط بالا */
 .device::before {
   content: '';
   position: absolute;
-  z-index: 6;
-  top: clamp(11px, 1.6vw, 18px);
+  z-index: 7;
+  top: clamp(9px, 1.5vw, 13px);
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(66px, 10vw, 92px);
-  height: clamp(16px, 2.4vw, 22px);
-  border-radius: var(--r-pill);
-  background: #0b171c;
+  width: clamp(8px, 1.2vw, 10px);
+  height: clamp(8px, 1.2vw, 10px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #253344 0%, #070c11 70%);
+  box-shadow: 0 0 0 1px #2b3742, inset 0 0 2px rgba(255, 255, 255, 0.25);
 }
+
+/* نوار وضعیت */
 .device__status {
   position: relative;
-  z-index: 5;
+  z-index: 6;
   flex: none;
-  height: clamp(34px, 4.2vw, 46px);
-  padding: clamp(6px, 1vw, 10px) clamp(16px, 3vw, 24px) 0;
+  height: clamp(26px, 3.4vw, 32px);
+  padding: clamp(4px, 0.7vw, 6px) clamp(12px, 2.2vw, 16px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.2px;
   color: var(--ink-900);
   background: var(--surface);
-  border-radius: clamp(24px, 4.4vw, 36px) clamp(24px, 4.4vw, 36px) 0 0;
+  border-radius: clamp(19px, 3vw, 26px) clamp(19px, 3vw, 26px) 0 0;
 }
-.device__status-icons { display: flex; align-items: center; gap: 5px; }
+.device__status-icons { display: flex; align-items: center; gap: 4px; }
+
+/* نوار حرکتی اندروید */
 .device__home {
-  position: absolute;
-  z-index: 5;
-  bottom: clamp(5px, 0.8vw, 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(96px, 14vw, 120px);
-  height: 4px;
-  border-radius: var(--r-pill);
-  background: #0d1b21;
-  opacity: 0.28;
+  position: relative;
+  z-index: 6;
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: clamp(14px, 2vw, 17px);
+  background: var(--surface);
+  border-radius: 0 0 clamp(19px, 3vw, 26px) clamp(19px, 3vw, 26px);
+  padding-bottom: clamp(4px, 0.7vw, 6px);
+}
+.device__home::after {
+  content: '';
+  width: clamp(52px, 9vw, 66px);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink-900);
+  opacity: 0.32;
 }
 
-/* ---------- بدنهٔ اپ ---------- */
+/* بدنهٔ اپ */
 .app {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   background: var(--surface-page);
-  border-radius: 0 0 clamp(24px, 4.4vw, 36px) clamp(24px, 4.4vw, 36px);
+  border-radius: 0;
   overflow: hidden;
 }
 .appbar-slot { flex: none; z-index: 4; }
@@ -282,50 +310,29 @@ a { color: var(--teal-700); text-decoration: none; }
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
-  padding: 0 var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom));
+  padding: 0 var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom));
   scroll-behavior: smooth;
 }
 .view::-webkit-scrollbar { display: none; }
 
 /* ---------- ریسپانسیو ---------- */
-/* ۳ ستون: برند + گوشی + توضیحات */
-@media (max-width: 1180px) {
-  .stage { grid-template-columns: minmax(220px, 280px) minmax(340px, 420px); }
+@media (max-width: 1120px) {
+  .stage { grid-template-columns: minmax(200px, 250px) auto; }
   .notes-panel { display: none; }
 }
-/* ۲ ستون: برند + گوشی */
-@media (max-width: 900px) {
-  .stage {
-    grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
-    gap: clamp(14px, 3vw, 30px);
-    align-items: start;
-    padding: 20px 16px;
-  }
-  .brand-panel { position: static; }
-  .brand-panel__features li:nth-child(n + 3) { display: none; }
-  .brand-panel__quote { display: none; }
-  .device { height: min(820px, calc(100vh - 40px)); min-height: 480px; }
-}
-/* یک ستون: فقط گوشی، اما همیشه داخل قاب */
-@media (max-width: 620px) {
+@media (max-width: 860px) {
   .stage {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    align-content: start;
-    padding: 12px 10px 16px;
-    gap: 12px;
-    min-height: 100vh;
+    align-items: start;
+    gap: 14px;
+    padding: 14px 12px 18px;
   }
   .brand-panel { display: none; }
   .device {
-    width: min(100%, 400px);
-    height: min(94vh, 860px);
-    height: min(94dvh, 860px);
-    min-height: 420px;
+    width: min(calc((100dvh - 32px) * 9 / 19.5), 342px, 92vw);
+    max-height: calc(100dvh - 32px);
   }
-}
-@media (max-width: 380px) {
-  .device { height: min(94vh, 780px); }
 }
 
 /* ---------- تم تاریک: قاب دستگاه و صحنه ---------- */
@@ -343,11 +350,17 @@ a { color: var(--teal-700); text-decoration: none; }
 [data-theme='dark'] .brand-panel__mark { background: linear-gradient(150deg, #17455a, #06202a); }
 [data-theme='dark'] .brand-panel__quote { background: linear-gradient(140deg, #123c4d, #061c25); }
 [data-theme='dark'] .device {
-  background: #050f13;
-  box-shadow: 0 0 0 2px #17343f, 0 0 0 7px #1b2c33, 0 34px 80px rgba(0, 0, 0, 0.6);
+  --frame: #0b1218;
+  --frame-edge: #232d36;
+  --frame-light: #38434e;
+  box-shadow:
+    0 0 0 1.5px var(--frame-edge),
+    0 0 0 3.5px #05090c,
+    0 0 0 4.5px var(--frame-light),
+    0 26px 48px rgba(0, 0, 0, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.4);
 }
-[data-theme='dark'] .device::before { background: #02090c; }
-[data-theme='dark'] .device__home { background: #9fb7bd; opacity: 0.35; }
+[data-theme='dark'] .device__home::after { background: #eaf4f7; opacity: 0.55; }
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] body {
     background:
@@ -360,9 +373,15 @@ a { color: var(--teal-700); text-decoration: none; }
   [data-theme='system'] .brand-panel__mark { background: linear-gradient(150deg, #17455a, #06202a); }
   [data-theme='system'] .brand-panel__quote { background: linear-gradient(140deg, #123c4d, #061c25); }
   [data-theme='system'] .device {
-    background: #050f13;
-    box-shadow: 0 0 0 2px #17343f, 0 0 0 7px #1b2c33, 0 34px 80px rgba(0, 0, 0, 0.6);
+    --frame: #0b1218;
+    --frame-edge: #232d36;
+    --frame-light: #38434e;
+    box-shadow:
+      0 0 0 1.5px var(--frame-edge),
+      0 0 0 3.5px #05090c,
+      0 0 0 4.5px var(--frame-light),
+      0 26px 48px rgba(0, 0, 0, 0.55),
+      0 6px 14px rgba(0, 0, 0, 0.4);
   }
-  [data-theme='system'] .device::before { background: #02090c; }
-  [data-theme='system'] .device__home { background: #9fb7bd; opacity: 0.35; }
+  [data-theme='system'] .device__home::after { background: #eaf4f7; opacity: 0.55; }
 }
