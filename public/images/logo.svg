@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title>نشان کورا‌هلث</title>
+  <desc>درخت سرو ایرانی در کنار نماد تپش قلب</desc>
+  <defs>
+    <linearGradient id="bg" x1="28" y1="20" x2="226" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3288a4"/>
+      <stop offset="1" stop-color="#153e55"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="66" fill="url(#bg)"/>
+  <path d="M128 31c-11 24-27 40-43 56 13-5 25-6 36-4-20 16-37 34-48 54 17-7 34-9 52-6-19 17-32 34-41 53 17-6 32-8 44-7v-16h20v16c12-1 27 1 44 7-9-19-22-36-41-53 18-3 35-1 52 6-11-20-28-38-48-54 11-2 23-1 36 4-16-16-32-32-43-56h-20Z" fill="#fff"/>
+  <path d="M126 172h18v38h-18z" fill="#e8faf6"/>
+  <path d="M39 211h52l15-19 19 34 22-45 17 30h53" fill="none" stroke="#91d8ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+</svg>
