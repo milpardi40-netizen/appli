@@ -450,19 +450,46 @@ a { color: var(--teal-700); text-decoration: none; }
   box-shadow: 0 calc(11% * 3) 0 0 var(--frame-edge), 0 calc(11% * 4.1) 0 0 var(--frame-edge);
 }
 
-/* دوربین پانچ‌هول وسط بالا */
+/* ناچ آیفونی وسط بالا — عین موکاپ */
 .device::before {
   content: '';
   position: absolute;
   z-index: 7;
-  top: clamp(9px, 1.5vw, 13px);
+  top: calc(var(--frame-pad) + 1px);
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(8px, 1.2vw, 10px);
-  height: clamp(8px, 1.2vw, 10px);
+  width: clamp(74px, 30%, 96px);
+  height: clamp(16px, 5.2%, 21px);
+  border-radius: 0 0 14px 14px;
+  background: #05090d;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+/* دوربین و سنسور داخل ناچ */
+.device--notch .device__status::before {
+  content: '';
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: calc(50% + 18px);
+  transform: translate(-50%, -35%);
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #253344 0%, #070c11 70%);
-  box-shadow: 0 0 0 1px #2b3742, inset 0 0 2px rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 35% 35%, #22374a 0%, #061019 70%);
+  box-shadow: 0 0 0 0.5px rgba(120, 160, 190, 0.25);
+}
+.device--notch .device__status::after {
+  content: '';
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: calc(50% - 12px);
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 4px;
+  border-radius: 3px;
+  background: #0d1a24;
+  box-shadow: inset 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 /* نوار وضعیت */
@@ -470,8 +497,8 @@ a { color: var(--teal-700); text-decoration: none; }
   position: relative;
   z-index: 6;
   flex: none;
-  height: clamp(26px, 3.4vw, 32px);
-  padding: clamp(4px, 0.7vw, 6px) clamp(12px, 2.2vw, 16px) 0;
+  height: clamp(30px, 3.8vw, 34px);
+  padding: clamp(6px, 0.9vw, 8px) clamp(12px, 2.2vw, 16px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2229,15 +2256,45 @@ a { color: var(--teal-700); text-decoration: none; }
 .search input { font-size: 11.5px; padding: 9px 0; }
 .search .ic { width: 16px; height: 16px; }
 
-.doc-card { padding: 10px; gap: 9px; border-radius: var(--r-card); }
-.doc-card__photo { width: 48px; height: 48px; border-radius: 11px; }
-.doc-card__name { font-size: 12.5px; }
-.doc-card__spec { font-size: 9.5px; }
-.doc-card__meta { font-size: 9px; margin-top: 3px; }
-.doc-card__foot { padding-top: 8px; }
-.doc-card__slot { font-size: 9px; }
-.doc-card__fee { font-size: 11px; }
-.doc-card .btn--sm { min-height: 30px; font-size: 10px; }
+.doc-card {
+  padding: 9px 10px 10px;
+  gap: 7px;
+  border-radius: var(--r-card);
+  border-color: var(--line);
+}
+.doc-card__top { gap: 9px; align-items: stretch; }
+.doc-card__photo {
+  width: 62px;
+  height: 74px;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(15, 42, 51, 0.12);
+}
+.doc-card__photo img { object-position: center 18%; }
+.doc-card__name { font-size: 12px; letter-spacing: -0.1px; }
+.doc-card__spec { font-size: 9px; line-height: 1.55; }
+.doc-card__meta { font-size: 9px; margin-top: 4px; gap: 4px; }
+.doc-card__meta .star {
+  background: var(--warn-soft);
+  color: #a9722a;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-weight: 800;
+}
+.doc-card__foot { padding-top: 7px; border-top-style: dashed; }
+.doc-card__slot { font-size: 9px; color: var(--ok); }
+.doc-card__fee { font-size: 11px; color: var(--ink-900); }
+/* دکمهٔ رزرو عین موکاپ: تیل، تمام‌عرض، آیکون تقویم سمت راست */
+.doc-card .btn--block {
+  min-height: 32px;
+  font-size: 10.5px;
+  border-radius: 9px;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
+  box-shadow: 0 5px 14px rgba(14, 110, 140, 0.24);
+}
+.doc-card .btn--block .ic { order: 2; }
+/* پزشکان: کارت‌های پرتره با عکس بزرگ‌تر در ریلی منزل */
+.doc-tile__photo { height: 104px; }
 
 /* ============================================================
    رزرو نوبت — استپر فشرده
@@ -2458,7 +2515,7 @@ a { color: var(--teal-700); text-decoration: none; }
     </div>
   </aside>
 
-  <div class="device" id="device">
+  <div class="device device--notch" id="device">
     <div class="device__status" aria-hidden="true">
       <span id="statusClock">۹:۴۱</span>
       <span class="device__status-icons">
@@ -2792,17 +2849,18 @@ setTimeout(function () {
   function doctorCard(doctor) {
     return `<article class="doc-card">
     <div class="doc-card__top">
-      <div class="doc-card__photo"><img src="${doctor.image}" alt="${esc(doctor.name)}" loading="lazy"></div>
       <div class="doc-card__body">
         <p class="doc-card__name">${esc(doctor.name)}</p>
-        <p class="doc-card__spec">${esc(doctor.title)} \xB7 ${esc(doctor.specialty)}</p>
+        <p class="doc-card__spec">${esc(doctor.title)}</p>
+        <p class="doc-card__spec muted">${esc(doctor.specialty)}</p>
         <div class="doc-card__meta">
           <span class="star">\u2605 ${fa(doctor.rating)}</span>
-          <span class="muted">(${fa(doctor.reviews)} \u0646\u0638\u0631)</span>
+          <span class="muted">(${fa(doctor.reviews)})</span>
           <span class="muted">\xB7</span>
-          <span class="muted">${fa(doctor.experience)} \u0633\u0627\u0644 \u062A\u062C\u0631\u0628\u0647</span>
+          <span class="muted">${fa(doctor.experience)} \u0633\u0627\u0644</span>
         </div>
       </div>
+      <div class="doc-card__photo"><img src="${doctor.image}" alt="${esc(doctor.name)}" loading="lazy"></div>
     </div>
     <div class="doc-card__foot">
       <span class="doc-card__slot">${icon("calendar-check", 13)} \u0646\u0648\u0628\u062A \u0622\u0632\u0627\u062F: <b style="font-weight:800">${fa(doctor.free ?? 5)}</b></span>

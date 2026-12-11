@@ -354,15 +354,45 @@
 .search input { font-size: 11.5px; padding: 9px 0; }
 .search .ic { width: 16px; height: 16px; }
 
-.doc-card { padding: 10px; gap: 9px; border-radius: var(--r-card); }
-.doc-card__photo { width: 48px; height: 48px; border-radius: 11px; }
-.doc-card__name { font-size: 12.5px; }
-.doc-card__spec { font-size: 9.5px; }
-.doc-card__meta { font-size: 9px; margin-top: 3px; }
-.doc-card__foot { padding-top: 8px; }
-.doc-card__slot { font-size: 9px; }
-.doc-card__fee { font-size: 11px; }
-.doc-card .btn--sm { min-height: 30px; font-size: 10px; }
+.doc-card {
+  padding: 9px 10px 10px;
+  gap: 7px;
+  border-radius: var(--r-card);
+  border-color: var(--line);
+}
+.doc-card__top { gap: 9px; align-items: stretch; }
+.doc-card__photo {
+  width: 62px;
+  height: 74px;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(15, 42, 51, 0.12);
+}
+.doc-card__photo img { object-position: center 18%; }
+.doc-card__name { font-size: 12px; letter-spacing: -0.1px; }
+.doc-card__spec { font-size: 9px; line-height: 1.55; }
+.doc-card__meta { font-size: 9px; margin-top: 4px; gap: 4px; }
+.doc-card__meta .star {
+  background: var(--warn-soft);
+  color: #a9722a;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-weight: 800;
+}
+.doc-card__foot { padding-top: 7px; border-top-style: dashed; }
+.doc-card__slot { font-size: 9px; color: var(--ok); }
+.doc-card__fee { font-size: 11px; color: var(--ink-900); }
+/* دکمهٔ رزرو عین موکاپ: تیل، تمام‌عرض، آیکون تقویم سمت راست */
+.doc-card .btn--block {
+  min-height: 32px;
+  font-size: 10.5px;
+  border-radius: 9px;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--teal-600), var(--teal-800));
+  box-shadow: 0 5px 14px rgba(14, 110, 140, 0.24);
+}
+.doc-card .btn--block .ic { order: 2; }
+/* پزشکان: کارت‌های پرتره با عکس بزرگ‌تر در ریلی منزل */
+.doc-tile__photo { height: 104px; }
 
 /* ============================================================
    رزرو نوبت — استپر فشرده

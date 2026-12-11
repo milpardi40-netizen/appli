@@ -77,17 +77,18 @@ export function tabbar(active) {
 export function doctorCard(doctor) {
   return `<article class="doc-card">
     <div class="doc-card__top">
-      <div class="doc-card__photo"><img src="${doctor.image}" alt="${esc(doctor.name)}" loading="lazy"></div>
       <div class="doc-card__body">
         <p class="doc-card__name">${esc(doctor.name)}</p>
-        <p class="doc-card__spec">${esc(doctor.title)} · ${esc(doctor.specialty)}</p>
+        <p class="doc-card__spec">${esc(doctor.title)}</p>
+        <p class="doc-card__spec muted">${esc(doctor.specialty)}</p>
         <div class="doc-card__meta">
           <span class="star">★ ${fa(doctor.rating)}</span>
-          <span class="muted">(${fa(doctor.reviews)} نظر)</span>
+          <span class="muted">(${fa(doctor.reviews)})</span>
           <span class="muted">·</span>
-          <span class="muted">${fa(doctor.experience)} سال تجربه</span>
+          <span class="muted">${fa(doctor.experience)} سال</span>
         </div>
       </div>
+      <div class="doc-card__photo"><img src="${doctor.image}" alt="${esc(doctor.name)}" loading="lazy"></div>
     </div>
     <div class="doc-card__foot">
       <span class="doc-card__slot">${icon('calendar-check', 13)} نوبت آزاد: <b style="font-weight:800">${fa(doctor.free ?? 5)}</b></span>
