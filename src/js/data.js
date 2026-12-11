@@ -39,6 +39,7 @@ export const doctors = [
     insurance: true,
     next: 'امروز',
     nextTime: '۱۷:۳۰',
+    free: 7,
     room: 'بیمارستان آرمان — طبقهٔ ۳',
     about:
       'متخصص قلب و عروق با تمرکز بر پیشگیری، کنترل فشار خون و بیماری‌های عروق کرونر. عضو انجمن قلب ایران.',
@@ -56,6 +57,7 @@ export const doctors = [
     insurance: true,
     next: 'امروز',
     nextTime: '۱۸:۰۰',
+    free: 7,
     room: 'کلینیک کورا‌هلث — واحد ۲',
     about:
       'فوق تخصص اکوکاردیوگرافی و مراقبت از بیماران با نارسایی قلبی. پذیرش ویزیت حضوری و آنلاین.',
@@ -73,6 +75,7 @@ export const doctors = [
     insurance: true,
     next: 'فردا',
     nextTime: '۰۹:۳۰',
+    free: 4,
     room: 'کلینیک کودکان مهر — طبقهٔ همکف',
     about:
       'پزشک کودکان، پیگیری رشد و واکسیناسیون، مشاورهٔ تغذیهٔ شیرخواران و کنترل آسم کودکان.',
@@ -90,6 +93,7 @@ export const doctors = [
     insurance: false,
     next: 'فردا',
     nextTime: '۱۲:۰۰',
+    free: 5,
     room: 'کلینیک کورا‌هلث — واحد ۴',
     about: 'درمان آکنه، ریزش مو و مراقبت‌های زیبایی پوست با رویکرد حداقلی و مبتنی بر شواهد.',
   },
@@ -106,6 +110,7 @@ export const doctors = [
     insurance: true,
     next: '۳ روز آینده',
     nextTime: '۱۰:۰۰',
+    free: 3,
     room: 'درمانگاه مهر — واحد گوارش',
     about: 'پیگیری بیماری‌های گوارشی، دیابت و چکاپ سالانهٔ بزرگسالان.',
   },
@@ -122,6 +127,7 @@ export const doctors = [
     insurance: true,
     next: '۳ روز آینده',
     nextTime: '۱۶:۰۰',
+    free: 6,
     room: 'بیمارستان آرمان — طبقهٔ ۲',
     about: 'مراقبت بارداری، مشاورهٔ ناباروری و بررسی‌های دوره‌ای سلامت زنان.',
   },
@@ -151,10 +157,11 @@ export const visitTypes = [
   { id: 'follow', label: 'پیگیری', desc: 'بیمار قبلی', icon: 'repeat', delta: -400000 },
 ];
 
+/* عین اعداد موکاپ: ضربان ۷۲، قند ۹۶، خواب ۷٫۵ */
 export const healthMetrics = [
-  { id: 'bp', label: 'فشار خون', value: '۱۲/۸', unit: 'mmHg', icon: 'activity', tone: 'rose', progress: 0.72, note: 'طبیعی' },
-  { id: 'sugar', label: 'قند خون', value: '۹۸', unit: 'mg/dL', icon: 'droplet', tone: 'aqua', progress: 0.55, note: 'در محدوده' },
-  { id: 'sleep', label: 'خواب', value: '۷.۵', unit: 'ساعت', icon: 'moon', tone: 'indigo', progress: 0.83, note: 'خوب' },
+  { id: 'heart', label: 'ضربان قلب', value: '۷۲', unit: 'bpm', icon: 'heart-pulse', tone: 'rose', progress: 0.72, note: 'طبیعی' },
+  { id: 'sugar', label: 'قند خون', value: '۹۶', unit: 'mg/dL', icon: 'droplet', tone: 'aqua', progress: 0.6, note: 'در محدوده' },
+  { id: 'sleep', label: 'کیفیت خواب', value: '۷٫۵', unit: 'ساعت', icon: 'moon', tone: 'indigo', progress: 0.83, note: 'خوب' },
 ];
 
 export const visits = [

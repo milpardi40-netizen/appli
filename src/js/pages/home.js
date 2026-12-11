@@ -13,7 +13,7 @@ const QUICK = [
   { id: 'doctors', label: 'پزشکان', icon: 'stethoscope', tone: 'tone-teal' },
   { id: 'booking', label: 'نوبت‌دهی', icon: 'calendar', tone: 'tone-aqua' },
   { id: 'medicines', label: 'داروها', icon: 'pill', tone: 'tone-warn' },
-  { id: 'services', label: 'خدمات', icon: 'grid', tone: 'tone-indigo' },
+  { id: 'services', label: 'بیشتر', icon: 'grid', tone: 'tone-indigo' },
 ];
 
 export function homePage() {
@@ -71,8 +71,8 @@ function hero(today) {
   return `<section class="hero">
     <img class="hero__art" src="/public/images/hero-care.jpg" alt="">
     <div class="hero__top"><span class="hero__dot"></span> ${formatDate(today.jy, today.jm, today.jd)}</div>
-    <h2>سلامتی در دستان شماست</h2>
-    <p>نوبت، پرونده و داروها — همه در یک اپ آرام و ساده.</p>
+    <h2>امروز حالتون چطوره؟</h2>
+    <p>سلامتی در دستان شماست — نوبت، پرونده و داروها، یک‌جا.</p>
     <div class="hero__cta">
       <button class="btn" data-action="goto-doctors">${icon('calendar', 14)} رزرو نوبت</button>
       <button class="btn btn--ghost" data-action="open-chat">${icon('message', 14)} مشاوره</button>

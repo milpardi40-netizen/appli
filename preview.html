@@ -2262,7 +2262,7 @@ a { color: var(--teal-700); text-decoration: none; }
 .calendar__day .dot { bottom: 3px; width: 3px; height: 3px; }
 .calendar .icon-btn { width: 30px; height: 30px; }
 
-.slots { gap: 6px; }
+.slots { gap: 6px; grid-template-columns: repeat(2, 1fr); }
 .slot { padding: 9px 3px; font-size: 11px; border-radius: 9px; }
 
 .summary__row { padding: 9px 0; font-size: 11px; gap: 8px; }
@@ -2276,7 +2276,16 @@ a { color: var(--teal-700); text-decoration: none; }
    سلامت من — هدر پایبندی + تب سگمنت
    ============================================================ */
 .segment { padding: 3px; border-radius: 999px; }
-.segment button { padding: 7px 4px; font-size: 10.5px; }
+.segment button { padding: 7px 2px; font-size: 9.5px; }
+/* سلامت من: ۵ تب فشرده */
+.health-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px; background: var(--surface-sunken); border-radius: 999px; scrollbar-width: none; }
+.health-tabs::-webkit-scrollbar { display: none; }
+.health-tabs button {
+  flex: none; border: 0; background: none; border-radius: 999px;
+  padding: 6px 10px; font-size: 9.5px; font-weight: 600; color: var(--ink-500);
+  cursor: pointer; min-height: 28px; transition: all var(--dur) var(--ease);
+}
+.health-tabs button[aria-selected='true'] { background: var(--surface); color: var(--teal-800); font-weight: 800; box-shadow: 0 2px 6px rgba(15,42,51,.08); }
 .health-head {
   display: flex;
   align-items: center;
@@ -2440,7 +2449,7 @@ a { color: var(--teal-700); text-decoration: none; }
       <li><span class="ico" data-icon="calendar"></span><div><b>مدیریت نوبت ویزیت</b><small>انتخاب پزشک، تاریخ و ساعت در چند ثانیه</small></div></li>
       <li><span class="ico" data-icon="folder-heart"></span><div><b>پروندهٔ سلامت دیجیتال</b><small>سوابق ویزیت، آزمایش و داروها یک‌جا</small></div></li>
       <li><span class="ico" data-icon="pill"></span><div><b>یادآور دارو و مراقبت</b><small>یادآوری مصرف و پیگیری وضعیت روزانه</small></div></li>
-      <li><span class="ico" data-icon="shield-check"></span><div><b>پشتیبانی و حریم خصوصی</b><small>دسترسی امن و مشاورهٔ تیم درمان</small></div></li>
+      <li><span class="ico" data-icon="shield-check"></span><div><b>پشتیبانی هوشمند</b><small>دسترسی امن و مشاورهٔ تیم درمان</small></div></li>
     </ul>
 
     <div class="brand-panel__quote">
@@ -2767,7 +2776,7 @@ setTimeout(function () {
   </div>`;
   }
   var TABS = [
-    { id: "home", label: "\u0645\u0646\u0632\u0644", icon: "home" },
+    { id: "home", label: "\u062E\u0627\u0646\u0647", icon: "home" },
     { id: "services", label: "\u062E\u062F\u0645\u0627\u062A", icon: "grid" },
     { id: "health", label: "\u0633\u0644\u0627\u0645\u062A \u0645\u0646", icon: "heart-pulse" },
     { id: "profile", label: "\u067E\u0631\u0648\u0641\u0627\u06CC\u0644", icon: "user" }
@@ -2796,11 +2805,11 @@ setTimeout(function () {
       </div>
     </div>
     <div class="doc-card__foot">
-      <span class="doc-card__slot">${icon("calendar-check", 14)} \u0646\u0648\u0628\u062A ${esc(doctor.next)} \u2014 ${esc(doctor.nextTime)}</span>
+      <span class="doc-card__slot">${icon("calendar-check", 13)} \u0646\u0648\u0628\u062A \u0622\u0632\u0627\u062F: <b style="font-weight:800">${fa(doctor.free ?? 5)}</b></span>
       <span class="doc-card__fee">${faNum(doctor.fee)} <small>\u062A\u0648\u0645\u0627\u0646</small></span>
     </div>
     <button class="btn btn--block btn--sm" data-book="${doctor.id}">
-      ${icon("calendar", 16)} \u0631\u0632\u0631\u0648 \u0646\u0648\u0628\u062A
+      ${icon("calendar", 14)} \u0631\u0632\u0631\u0648 \u0646\u0648\u0628\u062A
     </button>
   </article>`;
   }
@@ -2862,7 +2871,7 @@ setTimeout(function () {
     return `<div class="calendar">
     <div class="calendar__head">
       <button class="icon-btn" data-cal-nav="-1" aria-label="\u0645\u0627\u0647 \u0642\u0628\u0644">${icon("chevron_right", 20)}</button>
-      <span class="calendar__month">${monthName(jm)} ${fa(jy)}</span>
+      <span class="calendar__month">${fa(jy)} ${monthName(jm)}</span>
       <button class="icon-btn" data-cal-nav="1" aria-label="\u0645\u0627\u0647 \u0628\u0639\u062F">${icon("chevron_left", 20)}</button>
     </div>
     <div class="calendar__grid">
@@ -2944,6 +2953,7 @@ setTimeout(function () {
       insurance: true,
       next: "\u0627\u0645\u0631\u0648\u0632",
       nextTime: "\u06F1\u06F7:\u06F3\u06F0",
+      free: 7,
       room: "\u0628\u06CC\u0645\u0627\u0631\u0633\u062A\u0627\u0646 \u0622\u0631\u0645\u0627\u0646 \u2014 \u0637\u0628\u0642\u0647\u0654 \u06F3",
       about: "\u0645\u062A\u062E\u0635\u0635 \u0642\u0644\u0628 \u0648 \u0639\u0631\u0648\u0642 \u0628\u0627 \u062A\u0645\u0631\u06A9\u0632 \u0628\u0631 \u067E\u06CC\u0634\u06AF\u06CC\u0631\u06CC\u060C \u06A9\u0646\u062A\u0631\u0644 \u0641\u0634\u0627\u0631 \u062E\u0648\u0646 \u0648 \u0628\u06CC\u0645\u0627\u0631\u06CC\u200C\u0647\u0627\u06CC \u0639\u0631\u0648\u0642 \u06A9\u0631\u0648\u0646\u0631. \u0639\u0636\u0648 \u0627\u0646\u062C\u0645\u0646 \u0642\u0644\u0628 \u0627\u06CC\u0631\u0627\u0646."
     },
@@ -2960,6 +2970,7 @@ setTimeout(function () {
       insurance: true,
       next: "\u0627\u0645\u0631\u0648\u0632",
       nextTime: "\u06F1\u06F8:\u06F0\u06F0",
+      free: 7,
       room: "\u06A9\u0644\u06CC\u0646\u06CC\u06A9 \u06A9\u0648\u0631\u0627\u200C\u0647\u0644\u062B \u2014 \u0648\u0627\u062D\u062F \u06F2",
       about: "\u0641\u0648\u0642 \u062A\u062E\u0635\u0635 \u0627\u06A9\u0648\u06A9\u0627\u0631\u062F\u06CC\u0648\u06AF\u0631\u0627\u0641\u06CC \u0648 \u0645\u0631\u0627\u0642\u0628\u062A \u0627\u0632 \u0628\u06CC\u0645\u0627\u0631\u0627\u0646 \u0628\u0627 \u0646\u0627\u0631\u0633\u0627\u06CC\u06CC \u0642\u0644\u0628\u06CC. \u067E\u0630\u06CC\u0631\u0634 \u0648\u06CC\u0632\u06CC\u062A \u062D\u0636\u0648\u0631\u06CC \u0648 \u0622\u0646\u0644\u0627\u06CC\u0646."
     },
@@ -2976,6 +2987,7 @@ setTimeout(function () {
       insurance: true,
       next: "\u0641\u0631\u062F\u0627",
       nextTime: "\u06F0\u06F9:\u06F3\u06F0",
+      free: 4,
       room: "\u06A9\u0644\u06CC\u0646\u06CC\u06A9 \u06A9\u0648\u062F\u06A9\u0627\u0646 \u0645\u0647\u0631 \u2014 \u0637\u0628\u0642\u0647\u0654 \u0647\u0645\u06A9\u0641",
       about: "\u067E\u0632\u0634\u06A9 \u06A9\u0648\u062F\u06A9\u0627\u0646\u060C \u067E\u06CC\u06AF\u06CC\u0631\u06CC \u0631\u0634\u062F \u0648 \u0648\u0627\u06A9\u0633\u06CC\u0646\u0627\u0633\u06CC\u0648\u0646\u060C \u0645\u0634\u0627\u0648\u0631\u0647\u0654 \u062A\u063A\u0630\u06CC\u0647\u0654 \u0634\u06CC\u0631\u062E\u0648\u0627\u0631\u0627\u0646 \u0648 \u06A9\u0646\u062A\u0631\u0644 \u0622\u0633\u0645 \u06A9\u0648\u062F\u06A9\u0627\u0646."
     },
@@ -2992,6 +3004,7 @@ setTimeout(function () {
       insurance: false,
       next: "\u0641\u0631\u062F\u0627",
       nextTime: "\u06F1\u06F2:\u06F0\u06F0",
+      free: 5,
       room: "\u06A9\u0644\u06CC\u0646\u06CC\u06A9 \u06A9\u0648\u0631\u0627\u200C\u0647\u0644\u062B \u2014 \u0648\u0627\u062D\u062F \u06F4",
       about: "\u062F\u0631\u0645\u0627\u0646 \u0622\u06A9\u0646\u0647\u060C \u0631\u06CC\u0632\u0634 \u0645\u0648 \u0648 \u0645\u0631\u0627\u0642\u0628\u062A\u200C\u0647\u0627\u06CC \u0632\u06CC\u0628\u0627\u06CC\u06CC \u067E\u0648\u0633\u062A \u0628\u0627 \u0631\u0648\u06CC\u06A9\u0631\u062F \u062D\u062F\u0627\u0642\u0644\u06CC \u0648 \u0645\u0628\u062A\u0646\u06CC \u0628\u0631 \u0634\u0648\u0627\u0647\u062F."
     },
@@ -3008,6 +3021,7 @@ setTimeout(function () {
       insurance: true,
       next: "\u06F3 \u0631\u0648\u0632 \u0622\u06CC\u0646\u062F\u0647",
       nextTime: "\u06F1\u06F0:\u06F0\u06F0",
+      free: 3,
       room: "\u062F\u0631\u0645\u0627\u0646\u06AF\u0627\u0647 \u0645\u0647\u0631 \u2014 \u0648\u0627\u062D\u062F \u06AF\u0648\u0627\u0631\u0634",
       about: "\u067E\u06CC\u06AF\u06CC\u0631\u06CC \u0628\u06CC\u0645\u0627\u0631\u06CC\u200C\u0647\u0627\u06CC \u06AF\u0648\u0627\u0631\u0634\u06CC\u060C \u062F\u06CC\u0627\u0628\u062A \u0648 \u0686\u06A9\u0627\u067E \u0633\u0627\u0644\u0627\u0646\u0647\u0654 \u0628\u0632\u0631\u06AF\u0633\u0627\u0644\u0627\u0646."
     },
@@ -3024,6 +3038,7 @@ setTimeout(function () {
       insurance: true,
       next: "\u06F3 \u0631\u0648\u0632 \u0622\u06CC\u0646\u062F\u0647",
       nextTime: "\u06F1\u06F6:\u06F0\u06F0",
+      free: 6,
       room: "\u0628\u06CC\u0645\u0627\u0631\u0633\u062A\u0627\u0646 \u0622\u0631\u0645\u0627\u0646 \u2014 \u0637\u0628\u0642\u0647\u0654 \u06F2",
       about: "\u0645\u0631\u0627\u0642\u0628\u062A \u0628\u0627\u0631\u062F\u0627\u0631\u06CC\u060C \u0645\u0634\u0627\u0648\u0631\u0647\u0654 \u0646\u0627\u0628\u0627\u0631\u0648\u0631\u06CC \u0648 \u0628\u0631\u0631\u0633\u06CC\u200C\u0647\u0627\u06CC \u062F\u0648\u0631\u0647\u200C\u0627\u06CC \u0633\u0644\u0627\u0645\u062A \u0632\u0646\u0627\u0646."
     }
@@ -3062,9 +3077,9 @@ setTimeout(function () {
     { id: "follow", label: "\u067E\u06CC\u06AF\u06CC\u0631\u06CC", desc: "\u0628\u06CC\u0645\u0627\u0631 \u0642\u0628\u0644\u06CC", icon: "repeat", delta: -4e5 }
   ];
   var healthMetrics = [
-    { id: "bp", label: "\u0641\u0634\u0627\u0631 \u062E\u0648\u0646", value: "\u06F1\u06F2/\u06F8", unit: "mmHg", icon: "activity", tone: "rose", progress: 0.72, note: "\u0637\u0628\u06CC\u0639\u06CC" },
-    { id: "sugar", label: "\u0642\u0646\u062F \u062E\u0648\u0646", value: "\u06F9\u06F8", unit: "mg/dL", icon: "droplet", tone: "aqua", progress: 0.55, note: "\u062F\u0631 \u0645\u062D\u062F\u0648\u062F\u0647" },
-    { id: "sleep", label: "\u062E\u0648\u0627\u0628", value: "\u06F7.\u06F5", unit: "\u0633\u0627\u0639\u062A", icon: "moon", tone: "indigo", progress: 0.83, note: "\u062E\u0648\u0628" }
+    { id: "heart", label: "\u0636\u0631\u0628\u0627\u0646 \u0642\u0644\u0628", value: "\u06F7\u06F2", unit: "bpm", icon: "heart-pulse", tone: "rose", progress: 0.72, note: "\u0637\u0628\u06CC\u0639\u06CC" },
+    { id: "sugar", label: "\u0642\u0646\u062F \u062E\u0648\u0646", value: "\u06F9\u06F6", unit: "mg/dL", icon: "droplet", tone: "aqua", progress: 0.6, note: "\u062F\u0631 \u0645\u062D\u062F\u0648\u062F\u0647" },
+    { id: "sleep", label: "\u06A9\u06CC\u0641\u06CC\u062A \u062E\u0648\u0627\u0628", value: "\u06F7\u066B\u06F5", unit: "\u0633\u0627\u0639\u062A", icon: "moon", tone: "indigo", progress: 0.83, note: "\u062E\u0648\u0628" }
   ];
   var visits = [
     {
@@ -3458,7 +3473,7 @@ setTimeout(function () {
     { id: "doctors", label: "\u067E\u0632\u0634\u06A9\u0627\u0646", icon: "stethoscope", tone: "tone-teal" },
     { id: "booking", label: "\u0646\u0648\u0628\u062A\u200C\u062F\u0647\u06CC", icon: "calendar", tone: "tone-aqua" },
     { id: "medicines", label: "\u062F\u0627\u0631\u0648\u0647\u0627", icon: "pill", tone: "tone-warn" },
-    { id: "services", label: "\u062E\u062F\u0645\u0627\u062A", icon: "grid", tone: "tone-indigo" }
+    { id: "services", label: "\u0628\u06CC\u0634\u062A\u0631", icon: "grid", tone: "tone-indigo" }
   ];
   function homePage() {
     const today = todayJalali();
@@ -3510,8 +3525,8 @@ setTimeout(function () {
     return `<section class="hero">
     <img class="hero__art" src="public/images/hero-care.jpg" alt="">
     <div class="hero__top"><span class="hero__dot"></span> ${formatDate(today.jy, today.jm, today.jd)}</div>
-    <h2>\u0633\u0644\u0627\u0645\u062A\u06CC \u062F\u0631 \u062F\u0633\u062A\u0627\u0646 \u0634\u0645\u0627\u0633\u062A</h2>
-    <p>\u0646\u0648\u0628\u062A\u060C \u067E\u0631\u0648\u0646\u062F\u0647 \u0648 \u062F\u0627\u0631\u0648\u0647\u0627 \u2014 \u0647\u0645\u0647 \u062F\u0631 \u06CC\u06A9 \u0627\u067E \u0622\u0631\u0627\u0645 \u0648 \u0633\u0627\u062F\u0647.</p>
+    <h2>\u0627\u0645\u0631\u0648\u0632 \u062D\u0627\u0644\u062A\u0648\u0646 \u0686\u0637\u0648\u0631\u0647\u061F</h2>
+    <p>\u0633\u0644\u0627\u0645\u062A\u06CC \u062F\u0631 \u062F\u0633\u062A\u0627\u0646 \u0634\u0645\u0627\u0633\u062A \u2014 \u0646\u0648\u0628\u062A\u060C \u067E\u0631\u0648\u0646\u062F\u0647 \u0648 \u062F\u0627\u0631\u0648\u0647\u0627\u060C \u06CC\u06A9\u200C\u062C\u0627.</p>
     <div class="hero__cta">
       <button class="btn" data-action="goto-doctors">${icon("calendar", 14)} \u0631\u0632\u0631\u0648 \u0646\u0648\u0628\u062A</button>
       <button class="btn btn--ghost" data-action="open-chat">${icon("message", 14)} \u0645\u0634\u0627\u0648\u0631\u0647</button>
@@ -3867,8 +3882,10 @@ setTimeout(function () {
   // src/js/pages/health.js
   var TABS2 = [
     { id: "visits", label: "\u0646\u0648\u0628\u062A\u200C\u0647\u0627", icon: "calendar" },
-    { id: "records", label: "\u0633\u0648\u0627\u0628\u0642", icon: "folder-heart" },
-    { id: "meds", label: "\u062F\u0627\u0631\u0648\u0647\u0627", icon: "pill" }
+    { id: "docs", label: "\u0645\u062F\u0627\u0631\u06A9", icon: "file" },
+    { id: "labs", label: "\u0622\u0632\u0645\u0627\u06CC\u0634\u200C\u0647\u0627", icon: "flask" },
+    { id: "meds", label: "\u062F\u0627\u0631\u0648\u0647\u0627", icon: "pill" },
+    { id: "records", label: "\u0633\u0648\u0627\u0628\u0642", icon: "folder-heart" }
   ];
   function healthPage() {
     const adherence = adherenceToday();
@@ -3897,7 +3914,7 @@ setTimeout(function () {
     ).join("")}
     </div>
 
-    <div class="segment" role="tablist" style="margin-top:12px">
+    <div class="health-tabs" role="tablist" aria-label="\u0628\u062E\u0634\u200C\u0647\u0627\u06CC \u067E\u0631\u0648\u0646\u062F\u0647" style="margin-top:12px">
       ${TABS2.map(
       (t) => `<button role="tab" data-htab="${t.id}" aria-selected="${(state.healthTab || "visits") === t.id}">
           ${t.label}</button>`
@@ -3909,6 +3926,8 @@ setTimeout(function () {
   }
   function healthTabBody() {
     const tab = state.healthTab || "visits";
+    if (tab === "docs") return docsTab();
+    if (tab === "labs") return labsTab();
     if (tab === "records") return recordsTab();
     if (tab === "meds") return medsTab();
     return visitsTab();
@@ -3937,6 +3956,53 @@ setTimeout(function () {
     </div>
     ${past.length ? `<div class="section">${sectionHead("\u0644\u063A\u0648\u200C\u0634\u062F\u0647", "\u0633\u0648\u0627\u0628\u0642 \u0644\u063A\u0648")}<div class="stack-3">${past.map((v) => appointmentCard(v, doctors.find((x) => x.id === v.doctorId) || doctors[0], { compact: true })).join("")}</div></div>` : ""}
   `;
+  }
+  function docsTab() {
+    const docs = [
+      { id: "dc1", title: "\u0646\u0633\u062E\u0647\u0654 \u062F\u0627\u0631\u0648\u06CC\u06CC \u2014 \u0642\u0644\u0628", meta: "\u062F\u06A9\u062A\u0631 \u0645\u062D\u0645\u062F \u0631\u0636\u0627\u06CC\u06CC \xB7 \u06F1\u06F4\u06F0\u06F5/\u06F0\u06F8/\u06F1\u06F1", kind: "\u0646\u0633\u062E\u0647", icon: "file", tone: "tone-teal" },
+      { id: "dc2", title: "\u06AF\u0632\u0627\u0631\u0634 \u0627\u06A9\u0648\u06A9\u0627\u0631\u062F\u06CC\u0648\u06AF\u0631\u0627\u0641\u06CC", meta: "\u0628\u06CC\u0645\u0627\u0631\u0633\u062A\u0627\u0646 \u0622\u0631\u0645\u0627\u0646 \xB7 \u06F1\u06F4\u06F0\u06F5/\u06F0\u06F7/\u06F0\u06F3", kind: "\u06AF\u0632\u0627\u0631\u0634", icon: "activity", tone: "tone-indigo" },
+      { id: "dc3", title: "\u0628\u0631\u06AF\u0647\u0654 \u0628\u06CC\u0645\u0647\u0654 \u062A\u0623\u0645\u06CC\u0646 \u0627\u062C\u062A\u0645\u0627\u0639\u06CC", meta: "\u0627\u0639\u062A\u0628\u0627\u0631 \u062A\u0627 \u06F1\u06F4\u06F0\u06F6/\u06F0\u06F3/\u06F3\u06F1", kind: "\u0628\u06CC\u0645\u0647", icon: "shield-check", tone: "tone-aqua" },
+      { id: "dc4", title: "\u06A9\u0627\u0631\u062A \u0648\u0627\u06A9\u0633\u06CC\u0646\u0627\u0633\u06CC\u0648\u0646", meta: "\u0645\u0631\u06A9\u0632 \u0633\u0644\u0627\u0645\u062A \u0633\u0639\u0627\u062F\u062A\u200C\u0622\u0628\u0627\u062F", kind: "\u06A9\u0627\u0631\u062A", icon: "clipboard", tone: "tone-warn" }
+    ];
+    return `
+    ${sectionHead("\u0645\u062F\u0627\u0631\u06A9 \u067E\u0632\u0634\u06A9\u06CC", `${fa(docs.length)} \u0641\u0627\u06CC\u0644`)}
+    <div class="list">
+      ${docs.map(
+      (d) => `<button class="row" data-action="doc-open" data-id="${d.id}">
+            <span class="row__icon ${d.tone}">${icon(d.icon, 17)}</span>
+            <span class="row__main"><b>${esc(d.title)}</b><small>${esc(d.meta)}</small></span>
+            <span class="row__end badge badge--muted">${d.kind}</span>
+          </button>`
+    ).join("")}
+    </div>
+    ${notice("\u062F\u0631 \u0627\u06CC\u0646 \u0646\u0633\u062E\u0647\u0654 \u0646\u0645\u0627\u06CC\u0634\u06CC \u0641\u0627\u06CC\u0644\u200C\u0647\u0627 \u0641\u0642\u0637 \u0641\u0647\u0631\u0633\u062A \u0634\u062F\u0647\u200C\u0627\u0646\u062F \u0648 \u062F\u0627\u0646\u0644\u0648\u062F \u0648\u0627\u0642\u0639\u06CC \u0627\u0646\u062C\u0627\u0645 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.", "info")}`;
+  }
+  function labsTab() {
+    const labs = records.filter((r) => r.kind === "lab" || r.kind === "imaging");
+    const others = records.filter((r) => !(r.kind === "lab" || r.kind === "imaging"));
+    return `
+    ${sectionHead("\u0622\u0632\u0645\u0627\u06CC\u0634\u200C\u0647\u0627 \u0648 \u062A\u0635\u0648\u06CC\u0631\u0628\u0631\u062F\u0627\u0631\u06CC", `${fa(labs.length)} \u0646\u062A\u06CC\u062C\u0647`)}
+    <div class="list">
+      ${labs.map(
+      (r) => `<button class="row" data-record="${r.id}">
+            <span class="row__icon ${r.kind === "lab" ? "tone-aqua" : "tone-indigo"}">${icon(r.kind === "lab" ? "flask" : "activity", 17)}</span>
+            <span class="row__main"><b>${esc(r.title)}</b><small>${formatDate(r.date.jy, r.date.jm, r.date.jd)} \xB7 ${esc(r.doctor)}</small></span>
+            <span class="row__end"><span class="badge">\u0637\u0628\u06CC\u0639\u06CC</span> ${icon("chevron_left", 13)}</span>
+          </button>`
+    ).join("")}
+    </div>
+    <div class="card card--mint" style="margin-top:10px;display:flex;gap:9px;align-items:center;padding:10px 11px">
+      <span class="row__icon" style="background:#fff">${icon("flask", 16)}</span>
+      <div style="flex:1;min-width:0">
+        <b style="font-size:11px">\u0646\u0645\u0648\u0646\u0647\u200C\u06AF\u06CC\u0631\u06CC \u062F\u0631 \u0645\u0646\u0632\u0644</b>
+        <p class="tiny muted" style="font-size:9px">\u0628\u062F\u0648\u0646 \u0645\u0631\u0627\u062C\u0639\u0647 \u0628\u0647 \u0622\u0632\u0645\u0627\u06CC\u0634\u06AF\u0627\u0647</p>
+      </div>
+      <button class="btn btn--sm" data-action="service" data-id="labs">\u062F\u0631\u062E\u0648\u0627\u0633\u062A</button>
+    </div>
+    ${others.length ? `<div class="section">${sectionHead("\u0633\u0627\u06CC\u0631 \u0633\u0648\u0627\u0628\u0642", "")}<div class="list">${others.map((r) => `<button class="row" data-record="${r.id}">
+        <span class="row__icon tone-teal">${icon("stethoscope", 17)}</span>
+        <span class="row__main"><b>${esc(r.title)}</b><small>${formatDate(r.date.jy, r.date.jm, r.date.jd)}</small></span>
+        <span class="row__end">${icon("chevron_left", 13)}</span></button>`).join("")}</div></div>` : ""}`;
   }
   function recordsTab() {
     const kinds = {
@@ -5059,6 +5125,10 @@ setTimeout(function () {
     if (action === "switch-tab") {
       state.healthTab = el.dataset.htab;
       emit();
+      return;
+    }
+    if (action === "doc-open") {
+      toast("\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0645\u062F\u0627\u0631\u06A9 \u062F\u0631 \u0646\u0633\u062E\u0647\u0654 \u0628\u0639\u062F\u06CC \u0641\u0639\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F", "warn");
       return;
     }
     if (action === "open-video") {

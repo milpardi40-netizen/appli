@@ -15,8 +15,10 @@ import {
 
 const TABS = [
   { id: 'visits', label: 'نوبت‌ها', icon: 'calendar' },
-  { id: 'records', label: 'سوابق', icon: 'folder-heart' },
+  { id: 'docs', label: 'مدارک', icon: 'file' },
+  { id: 'labs', label: 'آزمایش‌ها', icon: 'flask' },
   { id: 'meds', label: 'داروها', icon: 'pill' },
+  { id: 'records', label: 'سوابق', icon: 'folder-heart' },
 ];
 
 export function healthPage() {
@@ -48,7 +50,7 @@ export function healthPage() {
         .join('')}
     </div>
 
-    <div class="segment" role="tablist" style="margin-top:12px">
+    <div class="health-tabs" role="tablist" aria-label="بخش‌های پرونده" style="margin-top:12px">
       ${TABS.map(
         (t) => `<button role="tab" data-htab="${t.id}" aria-selected="${(state.healthTab || 'visits') === t.id}">
           ${t.label}</button>`
@@ -61,6 +63,8 @@ export function healthPage() {
 
 function healthTabBody() {
   const tab = state.healthTab || 'visits';
+  if (tab === 'docs') return docsTab();
+  if (tab === 'labs') return labsTab();
   if (tab === 'records') return recordsTab();
   if (tab === 'meds') return medsTab();
   return visitsTab();
@@ -101,6 +105,63 @@ function visitsTab() {
       .map((v) => appointmentCard(v, doctors.find((x) => x.id === v.doctorId) || doctors[0], { compact: true }))
       .join('')}</div></div>` : ''}
   `;
+}
+
+/* ---------- مدارک (موکاپ: مدارک پزشکی) ---------- */
+function docsTab() {
+  const docs = [
+    { id: 'dc1', title: 'نسخهٔ دارویی — قلب', meta: 'دکتر محمد رضایی · ۱۴۰۵/۰۸/۱۱', kind: 'نسخه', icon: 'file', tone: 'tone-teal' },
+    { id: 'dc2', title: 'گزارش اکوکاردیوگرافی', meta: 'بیمارستان آرمان · ۱۴۰۵/۰۷/۰۳', kind: 'گزارش', icon: 'activity', tone: 'tone-indigo' },
+    { id: 'dc3', title: 'برگهٔ بیمهٔ تأمین اجتماعی', meta: 'اعتبار تا ۱۴۰۶/۰۳/۳۱', kind: 'بیمه', icon: 'shield-check', tone: 'tone-aqua' },
+    { id: 'dc4', title: 'کارت واکسیناسیون', meta: 'مرکز سلامت سعادت‌آباد', kind: 'کارت', icon: 'clipboard', tone: 'tone-warn' },
+  ];
+  return `
+    ${sectionHead('مدارک پزشکی', `${fa(docs.length)} فایل`)}
+    <div class="list">
+      ${docs
+        .map(
+          (d) => `<button class="row" data-action="doc-open" data-id="${d.id}">
+            <span class="row__icon ${d.tone}">${icon(d.icon, 17)}</span>
+            <span class="row__main"><b>${esc(d.title)}</b><small>${esc(d.meta)}</small></span>
+            <span class="row__end badge badge--muted">${d.kind}</span>
+          </button>`
+        )
+        .join('')}
+    </div>
+    ${notice('در این نسخهٔ نمایشی فایل‌ها فقط فهرست شده‌اند و دانلود واقعی انجام نمی‌شود.', 'info')}`;
+}
+
+/* ---------- آزمایش‌ها ---------- */
+function labsTab() {
+  const labs = records.filter((r) => r.kind === 'lab' || r.kind === 'imaging');
+  const others = records.filter((r) => !(r.kind === 'lab' || r.kind === 'imaging'));
+  return `
+    ${sectionHead('آزمایش‌ها و تصویربرداری', `${fa(labs.length)} نتیجه`)}
+    <div class="list">
+      ${labs
+        .map(
+          (r) => `<button class="row" data-record="${r.id}">
+            <span class="row__icon ${r.kind === 'lab' ? 'tone-aqua' : 'tone-indigo'}">${icon(r.kind === 'lab' ? 'flask' : 'activity', 17)}</span>
+            <span class="row__main"><b>${esc(r.title)}</b><small>${formatDate(r.date.jy, r.date.jm, r.date.jd)} · ${esc(r.doctor)}</small></span>
+            <span class="row__end"><span class="badge">طبیعی</span> ${icon('chevron_left', 13)}</span>
+          </button>`
+        )
+        .join('')}
+    </div>
+    <div class="card card--mint" style="margin-top:10px;display:flex;gap:9px;align-items:center;padding:10px 11px">
+      <span class="row__icon" style="background:#fff">${icon('flask', 16)}</span>
+      <div style="flex:1;min-width:0">
+        <b style="font-size:11px">نمونه‌گیری در منزل</b>
+        <p class="tiny muted" style="font-size:9px">بدون مراجعه به آزمایشگاه</p>
+      </div>
+      <button class="btn btn--sm" data-action="service" data-id="labs">درخواست</button>
+    </div>
+    ${others.length ? `<div class="section">${sectionHead('سایر سوابق', '')}<div class="list">${others
+      .map((r) => `<button class="row" data-record="${r.id}">
+        <span class="row__icon tone-teal">${icon('stethoscope', 17)}</span>
+        <span class="row__main"><b>${esc(r.title)}</b><small>${formatDate(r.date.jy, r.date.jm, r.date.jd)}</small></span>
+        <span class="row__end">${icon('chevron_left', 13)}</span></button>`)
+      .join('')}</div></div>` : ''}`;
 }
 
 /* ---------- سوابق ---------- */

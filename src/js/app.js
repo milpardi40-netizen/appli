@@ -499,6 +499,10 @@ function handleAction(el) {
     emit();
     return;
   }
+  if (action === 'doc-open') {
+    toast('پیش‌نمایش مدارک در نسخهٔ بعدی فعال می‌شود', 'warn');
+    return;
+  }
   if (action === 'open-video') { openScreen('video-room', { id: el.dataset.id }); return; }
   if (action === 'open-chat') {
     const target = el.dataset.id || getVisits()[0]?.id || '';

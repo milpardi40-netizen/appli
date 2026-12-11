@@ -58,7 +58,7 @@ export function ring(progress, label = '', size = 56) {
 
 /* ---------- تب‌بار ---------- */
 export const TABS = [
-  { id: 'home', label: 'منزل', icon: 'home' },
+  { id: 'home', label: 'خانه', icon: 'home' },
   { id: 'services', label: 'خدمات', icon: 'grid' },
   { id: 'health', label: 'سلامت من', icon: 'heart-pulse' },
   { id: 'profile', label: 'پروفایل', icon: 'user' },
@@ -90,11 +90,11 @@ export function doctorCard(doctor) {
       </div>
     </div>
     <div class="doc-card__foot">
-      <span class="doc-card__slot">${icon('calendar-check', 14)} نوبت ${esc(doctor.next)} — ${esc(doctor.nextTime)}</span>
+      <span class="doc-card__slot">${icon('calendar-check', 13)} نوبت آزاد: <b style="font-weight:800">${fa(doctor.free ?? 5)}</b></span>
       <span class="doc-card__fee">${faNum(doctor.fee)} <small>تومان</small></span>
     </div>
     <button class="btn btn--block btn--sm" data-book="${doctor.id}">
-      ${icon('calendar', 16)} رزرو نوبت
+      ${icon('calendar', 14)} رزرو نوبت
     </button>
   </article>`;
 }
@@ -164,7 +164,7 @@ export function calendar({ jy, jm, selected, minDate }) {
   return `<div class="calendar">
     <div class="calendar__head">
       <button class="icon-btn" data-cal-nav="-1" aria-label="ماه قبل">${icon('chevron_right', 20)}</button>
-      <span class="calendar__month">${monthName(jm)} ${fa(jy)}</span>
+      <span class="calendar__month">${fa(jy)} ${monthName(jm)}</span>
       <button class="icon-btn" data-cal-nav="1" aria-label="ماه بعد">${icon('chevron_left', 20)}</button>
     </div>
     <div class="calendar__grid">
