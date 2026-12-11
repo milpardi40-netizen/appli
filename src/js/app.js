@@ -500,7 +500,12 @@ function handleAction(el) {
     return;
   }
   if (action === 'open-video') { openScreen('video-room', { id: el.dataset.id }); return; }
-  if (action === 'open-chat') { state.currentVisitId = el.dataset.id; openScreen('chat', { id: el.dataset.id }); return; }
+  if (action === 'open-chat') {
+    const target = el.dataset.id || getVisits()[0]?.id || '';
+    state.currentVisitId = target;
+    openScreen('chat', { id: target });
+    return;
+  }
   if (action === 'join-call') {
     setCallState({ connected: true, seconds: 0 });
     startCallTimer();

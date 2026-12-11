@@ -18,12 +18,12 @@ const SORTS = [
 export function doctorsPage() {
   return `
     <div class="doctors-page">
-      <div class="section__head" style="margin:6px 0 12px">
+      <div class="section__head" style="margin:4px 0 9px">
         <div>
-          <h2 style="font-size:19px">پزشکان</h2>
+          <h2>پزشکان</h2>
           <small>${fa(doctors.length)} متخصص در دسترس</small>
         </div>
-        <button class="icon-btn icon-btn--filled" data-action="filters" aria-label="فیلترها">${icon('sliders', 20)}</button>
+        <button class="icon-btn icon-btn--filled" data-action="filters" aria-label="فیلترها">${icon('sliders', 17)}</button>
       </div>
 
       <label class="search">
@@ -40,10 +40,10 @@ export function doctorsPage() {
           .join('')}
       </div>
 
-      <div class="chips" role="group" aria-label="ترتیب نمایش" style="margin-top:-4px">
+      <div class="chips" role="group" aria-label="ترتیب نمایش" style="margin-top:-2px">
         ${SORTS.map(
           (s) => `<button class="chip" data-sort="${s.id}" aria-pressed="${(state.doctorSort || 'all') === s.id}"
-            style="font-size:11px;padding:6px 12px;min-height:32px">${s.label}</button>`
+            style="font-size:9.5px;padding:5px 9px;min-height:26px">${s.label}</button>`
         ).join('')}
       </div>
 
@@ -75,7 +75,7 @@ export function doctorList() {
     });
   }
 
-  return `<p class="tiny muted" style="margin:2px 2px 10px">${faNum(list.length)} پزشک یافت شد</p>
+  return `<p class="tiny muted" style="margin:0 2px 7px;font-size:9.5px">${faNum(list.length)} پزشک یافت شد</p>
     <div class="stack-3">${list.map(doctorCard).join('')}</div>
     <div class="notice notice--info" style="margin-top:12px">
       ${icon('info', 16)}

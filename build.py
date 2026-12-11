@@ -19,7 +19,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "preview.html"
 
-CSS_FILES = ["src/styles/tokens.css", "src/styles/app.css", "src/styles/ui.css"]
+CSS_FILES = [
+    "src/styles/tokens.css",
+    "src/styles/app.css",
+    "src/styles/ui.css",
+    "src/styles/device.css",
+]
 
 
 def run_esbuild() -> str:

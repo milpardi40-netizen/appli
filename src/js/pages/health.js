@@ -22,16 +22,25 @@ const TABS = [
 export function healthPage() {
   const adherence = adherenceToday();
   return `
-    <div class="section__head" style="margin:6px 0 12px">
-      <div><h2 style="font-size:19px">سلامت من</h2><small>پرونده، نوبت‌ها و داروها</small></div>
-      <button class="icon-btn icon-btn--filled" data-action="goto-records" aria-label="جزئیات پرونده">${icon('file', 19)}</button>
+    <div class="section__head" style="margin:4px 0 9px">
+      <div><h2>سلامت من</h2><small>پرونده، نوبت‌ها و داروها</small></div>
+      <button class="icon-btn icon-btn--filled" data-action="goto-records" aria-label="جزئیات پرونده">${icon('file', 17)}</button>
     </div>
 
-    <div class="metrics">
+    <div class="health-head">
+      ${ring(adherence.ratio, '', 42)}
+      <div class="health-head__copy">
+        <b>پایبندی دارویی امروز</b>
+        <small>${fa(adherence.done)} از ${fa(adherence.total)} دوز مصرف شده</small>
+      </div>
+      <button class="link" data-htab="meds" data-action="switch-tab">داروها ${icon('chevron_left', 12)}</button>
+    </div>
+
+    <div class="metrics" style="margin-top:8px">
       ${healthMetrics
         .map(
           (m) => `<div class="metric metric--${m.tone}">
-            ${ring(m.progress, '', 52)}
+            ${ring(m.progress, '', 46)}
             <span class="metric__value">${esc(m.value)}<small>${esc(m.unit)}</small></span>
             <span class="metric__label">${esc(m.label)}</span>
           </div>`
@@ -39,22 +48,14 @@ export function healthPage() {
         .join('')}
     </div>
 
-    <div class="card card--flat" style="margin-top:10px;display:flex;gap:12px;align-items:center">
-      ${ring(adherence.ratio, '', 44)}
-      <div style="flex:1;min-width:0">
-        <b style="font-size:12px">پایبندی دارویی امروز</b>
-        <p class="tiny muted">${fa(adherence.done)} از ${fa(adherence.total)} دوز مصرف شده</p>
-      </div>
-      <button class="link" data-htab="meds" data-action="switch-tab">مشاهده</button>
-    </div>
-
-    <div class="segment" role="tablist" style="margin-top:14px">
+    <div class="segment" role="tablist" style="margin-top:12px">
       ${TABS.map(
-        (t) => `<button role="tab" data-htab="${t.id}" aria-selected="${(state.healthTab || 'visits') === t.id}">${t.label}</button>`
+        (t) => `<button role="tab" data-htab="${t.id}" aria-selected="${(state.healthTab || 'visits') === t.id}">
+          ${t.label}</button>`
       ).join('')}
     </div>
 
-    <div style="margin-top:14px">${healthTabBody()}</div>
+    <div style="margin-top:12px">${healthTabBody()}</div>
   `;
 }
 

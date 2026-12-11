@@ -1,0 +1,553 @@
+/* ============================================================
+   کورا‌هلث — لایهٔ اختصاصی قاب گلکسی (عرض مؤثر ≈ ۳۲۰px)
+   همهٔ اندازه‌ها فشرده و متناسب با گوشی واقعی‌اند.
+   هر بخش، امضای بصری خودش را دارد.
+   ============================================================ */
+
+/* ---------- توکن‌های محلی قاب ---------- */
+.device {
+  --pad: 12px;              /* حاشیهٔ افقی محتوا */
+  --gap: 10px;              /* فاصلهٔ عمودی بخش‌ها */
+  --r-card: 15px;
+  --r-tile: 13px;
+  --fs-title: 17px;         /* تیتر صفحه */
+  --fs-section: 13px;       /* تیتر بخش */
+  --fs-body-d: 12px;
+  --fs-meta: 10.5px;
+  --fs-tiny: 9.5px;
+  --tap-d: 40px;
+}
+
+/* ============================================================
+   نوار بالای اپ
+   ============================================================ */
+.appbar {
+  padding: 9px var(--pad) 10px;
+  gap: 9px;
+}
+.appbar__avatar { width: 34px; height: 34px; border: 1.5px solid var(--teal-100); }
+.appbar__hello small { font-size: var(--fs-tiny); line-height: 1.3; }
+.appbar__hello b { font-size: 13.5px; letter-spacing: -0.15px; }
+.icon-btn { width: 34px; height: 34px; border-radius: 11px; }
+.icon-btn--filled { border-radius: 11px; }
+.icon-btn__dot { top: 6px; left: 7px; width: 7px; height: 7px; }
+
+.pagebar { padding: 9px var(--pad) 10px; gap: 8px; }
+.pagebar h1 { font-size: 15px; }
+.pagebar__sub { font-size: var(--fs-tiny); }
+
+/* ============================================================
+   تب‌بار پایین — شیشه‌ای با نشانگر فعال
+   ============================================================ */
+.tabbar {
+  padding: 5px 6px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+.tabbar button {
+  min-height: 42px;
+  padding: 5px 2px 3px;
+  gap: 2px;
+  font-size: 9px;
+  border-radius: 10px;
+}
+.tabbar button .ic { width: 19px; height: 19px; }
+.tabbar button.is-active::before {
+  top: 1px;
+  width: 18px;
+  height: 2.5px;
+  border-radius: 3px;
+}
+.tabbar button.is-active { font-weight: 800; }
+
+/* ============================================================
+   کارت‌های پایه در این عرض
+   ============================================================ */
+.card { padding: 12px; border-radius: var(--r-card); }
+.view { padding: 0 var(--pad) 12px; }
+.section { margin-top: 14px; }
+.section__head { margin-bottom: 8px; gap: 8px; }
+.section__head h2 { font-size: var(--fs-section); letter-spacing: -0.1px; }
+.section__head small { font-size: var(--fs-tiny); }
+.link { font-size: var(--fs-meta); padding: 4px 0; }
+
+.badge { font-size: 9px; padding: 3px 7px; }
+.btn { min-height: 36px; padding: 0 14px; font-size: var(--fs-body-d); border-radius: 11px; }
+.btn--sm { min-height: 30px; padding: 0 11px; font-size: var(--fs-meta); border-radius: 9px; }
+.btn--block { width: 100%; }
+
+.chips { gap: 6px; padding-bottom: 4px; }
+.chip { padding: 6px 11px; font-size: var(--fs-meta); min-height: 30px; }
+
+/* ============================================================
+   ۱) منزل — هدر سلامتی
+   ============================================================ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 14px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #d6eef3 0%, rgba(214, 238, 243, 0) 62%),
+    radial-gradient(110% 80% at 0% 100%, #dff3ee 0%, rgba(223, 243, 238, 0) 60%),
+    linear-gradient(150deg, #f2fafb, #e6f4f6);
+  border: 1px solid #d3e8ee;
+  box-shadow: 0 10px 24px -14px rgba(14, 110, 140, 0.5);
+}
+.hero__art {
+  position: absolute;
+  z-index: -1;
+  left: -14px;
+  bottom: -10px;
+  width: 128px;
+  opacity: 0.55;
+  transform: rotate(-6deg);
+  filter: saturate(0.9);
+}
+.hero__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  color: var(--teal-700);
+  margin-bottom: 6px;
+}
+.hero__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua-500); box-shadow: 0 0 0 3px rgba(42, 167, 160, 0.16); }
+.hero h2 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.3px;
+  color: var(--ink-900);
+  margin-bottom: 4px;
+}
+.hero p { font-size: var(--fs-meta); color: var(--ink-500); line-height: 1.7; max-width: 22ch; }
+.hero__cta { display: flex; gap: 6px; margin-top: 11px; }
+.hero__cta .btn { min-height: 33px; font-size: var(--fs-meta); }
+
+/* آمار شناور روی هدر */
+.hero__stats {
+  display: flex;
+  gap: 6px;
+  margin-top: 11px;
+}
+.hero__stat {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 11px;
+  padding: 6px 7px;
+  backdrop-filter: blur(6px);
+}
+.hero__stat b { display: block; font-size: 12px; font-weight: 800; color: var(--teal-800); }
+.hero__stat small { display: block; font-size: 8.5px; color: var(--ink-500); }
+
+/* ============================================================
+   ۲) دسترسی سریع — کاشی‌های رنگی
+   ============================================================ */
+.quick-grid { gap: 7px; }
+.quick-tile {
+  padding: 9px 4px 8px;
+  gap: 5px;
+  font-size: var(--fs-tiny);
+  border-radius: var(--r-tile);
+  border-color: var(--line);
+}
+.quick-tile__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.quick-tile__icon .ic { width: 17px; height: 17px; }
+.quick-tile:hover { transform: translateY(-1px); }
+
+/* ============================================================
+   ۳) نوبت پیش‌رو — کارت با نوار زمان
+   ============================================================ */
+.appt-card { border-radius: var(--r-card); }
+.appt-card__top { padding: 9px 11px 0; }
+.appt-card__body { padding: 8px 11px; gap: 9px; }
+.appt-card__photo { width: 44px; height: 44px; border-radius: 10px; }
+.appt-card__info b { font-size: 12.5px; }
+.appt-card__info small { font-size: var(--fs-tiny); line-height: 1.55; }
+.appt-card__when { padding: 8px 11px; gap: 8px; font-size: 9px; }
+.appt-card__when b { font-size: var(--fs-meta); }
+.appt-card__when i { height: 20px; }
+.appt-card__actions { padding: 0 11px 11px; gap: 6px; }
+.appt-card__actions .btn { min-height: 31px; font-size: var(--fs-tiny); padding: 0 8px; }
+
+/* ============================================================
+   ۴) حلقه‌های سلامت
+   ============================================================ */
+.metrics { gap: 7px; }
+.metric {
+  padding: 10px 5px 8px;
+  gap: 4px;
+  border-radius: var(--r-tile);
+  position: relative;
+  overflow: hidden;
+}
+.metric::after {
+  content: '';
+  position: absolute;
+  inset-inline: 10px;
+  top: 0;
+  height: 2.5px;
+  border-radius: 0 0 3px 3px;
+  background: var(--teal-300);
+  opacity: 0.5;
+}
+.metric--rose::after { background: #e090a3; opacity: 0.65; }
+.metric--aqua::after { background: var(--aqua-300); opacity: 0.7; }
+.metric--indigo::after { background: #9aa8e0; opacity: 0.7; }
+.metric .ring { width: 46px !important; height: 46px !important; }
+.metric__value { font-size: var(--fs-meta); }
+.metric__value small { font-size: 8px; }
+.metric__label { font-size: var(--fs-tiny); }
+
+/* ============================================================
+   ۵) پزشک پیشنهادی — کارت افقی با عکس بزرگ
+   ============================================================ */
+.doc-card-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 6px;
+  margin: 0 -2px;
+  scrollbar-width: none;
+}
+.doc-card-rail::-webkit-scrollbar { display: none; }
+.doc-tile {
+  scroll-snap-align: start;
+  flex: 0 0 168px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.doc-tile:hover { transform: translateY(-2px); border-color: var(--teal-100); }
+.doc-tile__photo {
+  position: relative;
+  height: 92px;
+  background: var(--surface-mint);
+}
+.doc-tile__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.doc-tile__chip {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: var(--teal-800);
+  font-size: 8.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.doc-tile__live {
+  position: absolute;
+  bottom: 6px;
+  inset-inline-start: 6px;
+  background: rgba(14, 110, 140, 0.92);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.doc-tile__live .dot { width: 5px; height: 5px; border-radius: 50%; background: #8ff0d9; }
+.doc-tile__body { padding: 8px 9px 9px; }
+.doc-tile__name { font-size: 11.5px; font-weight: 800; line-height: 1.4; }
+.doc-tile__spec { font-size: 9px; color: var(--ink-500); line-height: 1.5; margin-top: 1px; }
+.doc-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+  gap: 4px;
+}
+.doc-tile__price { font-size: 10px; font-weight: 800; color: var(--teal-800); }
+.doc-tile__price small { font-weight: 500; font-size: 8px; color: var(--ink-400); }
+.doc-tile__btn {
+  border: 0;
+  background: var(--teal-700);
+  color: #fff;
+  border-radius: 8px;
+  height: 25px;
+  padding: 0 8px;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   ۶) مرکز خدمات — ۲×۲ با آیکون بزرگ
+   ============================================================ */
+.service-grid { gap: 7px; }
+.service-card {
+  padding: 10px;
+  gap: 7px;
+  border-radius: var(--r-tile);
+}
+.service-card__icon { width: 32px; height: 32px; border-radius: 9px; }
+.service-card__icon .ic { width: 16px; height: 16px; }
+.service-card b { font-size: 11px; }
+.service-card small { font-size: 8.5px; line-height: 1.5; }
+
+/* ============================================================
+   ۷) اورژانس — نوار هشدار
+   ============================================================ */
+.sos-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #fdeeeb, #fff6f3);
+  border: 1px solid #f6d9d2;
+}
+.sos-bar__icon {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: #fff; color: var(--danger);
+  box-shadow: 0 3px 8px rgba(188, 68, 48, 0.14);
+  flex: none;
+}
+.sos-bar__copy { flex: 1; min-width: 0; }
+.sos-bar__copy b { display: block; font-size: 11px; }
+.sos-bar__copy small { display: block; font-size: 8.5px; color: var(--ink-500); }
+.sos-bar .btn { min-height: 29px; font-size: var(--fs-tiny); background: var(--danger); box-shadow: none; }
+
+/* ============================================================
+   ۸) یادآور دارو
+   ============================================================ */
+.reminder { padding: 10px 11px; gap: 9px; border-radius: var(--r-card); }
+.reminder__pulse { width: 32px; height: 32px; }
+.reminder__copy b { font-size: 11px; }
+.reminder__copy small { font-size: 9px; }
+.reminder .btn { min-height: 29px; font-size: var(--fs-tiny); padding: 0 9px; }
+
+/* ============================================================
+   پزشکان — جست‌وجو چسبان + کارت فشرده
+   ============================================================ */
+.doctors-page .section__head h2 { font-size: var(--fs-title); }
+.search { min-height: 38px; padding: 0 10px; border-radius: 11px; }
+.search input { font-size: 11.5px; padding: 9px 0; }
+.search .ic { width: 16px; height: 16px; }
+
+.doc-card { padding: 10px; gap: 9px; border-radius: var(--r-card); }
+.doc-card__photo { width: 48px; height: 48px; border-radius: 11px; }
+.doc-card__name { font-size: 12.5px; }
+.doc-card__spec { font-size: 9.5px; }
+.doc-card__meta { font-size: 9px; margin-top: 3px; }
+.doc-card__foot { padding-top: 8px; }
+.doc-card__slot { font-size: 9px; }
+.doc-card__fee { font-size: 11px; }
+.doc-card .btn--sm { min-height: 30px; font-size: 10px; }
+
+/* ============================================================
+   رزرو نوبت — استپر فشرده
+   ============================================================ */
+.stepper { padding: 6px 0 2px; }
+.stepper__dot { width: 24px; height: 24px; font-size: 10px; }
+.stepper__item span { font-size: 8.5px; }
+.stepper__item::before { top: 11.5px; }
+
+.type-grid { gap: 6px; }
+.type-card { padding: 9px 5px; gap: 4px; border-radius: 11px; }
+.type-card b { font-size: 10.5px; }
+.type-card small { font-size: 8.5px; }
+.type-card__icon { width: 28px; height: 28px; border-radius: 8px; }
+.type-card__icon .ic { width: 15px; height: 15px; }
+
+.calendar { padding: 10px; border-radius: var(--r-card); }
+.calendar__month { font-size: 12.5px; }
+.calendar__grid { gap: 2px; }
+.calendar__dow { font-size: 9px; padding-bottom: 2px; }
+.calendar__day { font-size: 11px; }
+.calendar__day .dot { bottom: 3px; width: 3px; height: 3px; }
+.calendar .icon-btn { width: 30px; height: 30px; }
+
+.slots { gap: 6px; }
+.slot { padding: 9px 3px; font-size: 11px; border-radius: 9px; }
+
+.summary__row { padding: 9px 0; font-size: 11px; gap: 8px; }
+.summary__row b { font-size: 11.5px; }
+.summary__total { font-size: 14px; }
+.field label { font-size: 11px; }
+.field input, .field select, .field textarea { padding: 10px; font-size: 11.5px; border-radius: 10px; }
+.field small { font-size: 9px; }
+
+/* ============================================================
+   سلامت من — هدر پایبندی + تب سگمنت
+   ============================================================ */
+.segment { padding: 3px; border-radius: 999px; }
+.segment button { padding: 7px 4px; font-size: 10.5px; }
+.health-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border-radius: var(--r-card);
+  background: linear-gradient(135deg, #eaf6f8, #f5fbfb);
+  border: 1px solid var(--teal-100);
+}
+.health-head__copy { flex: 1; min-width: 0; }
+.health-head__copy b { display: block; font-size: 11.5px; }
+.health-head__copy small { display: block; font-size: 9px; color: var(--ink-500); }
+.health-head .ring { width: 42px !important; height: 42px !important; }
+
+.med-card { padding: 10px 11px; gap: 6px; border-radius: var(--r-card); }
+.med-card__icon { width: 32px; height: 32px; border-radius: 9px; }
+.med-card__title b { font-size: 11px; }
+.med-card__title small { font-size: 9px; }
+.med-card__time { font-size: 10px; padding: 4px 7px; border-radius: 8px; }
+.med-card__foot { font-size: 9px; }
+.med-card .link { font-size: 9.5px; }
+.med-card .badge { font-size: 8.5px; }
+
+.chip-toggle { padding: 5px 9px; font-size: 9.5px; }
+
+.list { gap: 6px; }
+.row { padding: 9px 10px; gap: 9px; border-radius: var(--r-tile); }
+.row__icon { width: 32px; height: 32px; border-radius: 9px; }
+.row__main b { font-size: 11px; }
+.row__main small { font-size: 9px; }
+.row__end { font-size: 9px; }
+
+/* ============================================================
+   ویزیت آنلاین — اتاق تمام‌قاب
+   ============================================================ */
+.video-room { border-radius: var(--r-card); aspect-ratio: 3 / 3.9; }
+.video-room__pill { padding: 4px 8px; font-size: 9px; }
+.video-room__name b { font-size: 12px; }
+.video-room__name small { font-size: 9px; }
+.video-room__name { bottom: 76px; right: 11px; }
+.video-room__selfie { width: 62px; height: 84px; border-radius: 11px; bottom: 76px; left: 11px; }
+.video-room__bottom { bottom: 11px; gap: 8px; }
+.call-btn { width: 40px; height: 40px; }
+.call-btn--end { width: 48px; }
+.video-hint { font-size: 9.5px; inset-inline: 16px; }
+
+/* ============================================================
+   گفت‌وگو
+   ============================================================ */
+.bubble { max-width: 88%; padding: 8px 11px; font-size: 11.5px; line-height: 1.8; border-radius: 14px; }
+.bubble__who { font-size: 9px; }
+.bubble time { font-size: 8px; }
+.chat-system { font-size: 8.5px; padding: 4px 10px; }
+.chat-quick button { padding: 6px 10px; font-size: 9.5px; }
+.chat-composer textarea { font-size: 11.5px; padding: 9px 12px; }
+.chat-composer .send { width: 38px; height: 38px; }
+
+/* ============================================================
+   پروفایل — هدر پوششی
+   ============================================================ */
+.profile-hero {
+  padding: 16px 12px 12px;
+  border-radius: 18px;
+  gap: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.profile-hero::before {
+  content: '';
+  position: absolute;
+  inset: -40px -20px auto;
+  height: 110px;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(42, 167, 160, 0.22), transparent 70%);
+  pointer-events: none;
+}
+.profile-hero__avatar img { width: 66px; height: 66px; border-width: 2.5px; }
+.profile-hero__avatar button { width: 25px; height: 25px; }
+.profile-hero b { font-size: 14px; }
+.profile-hero small { font-size: 9.5px; }
+.profile-stats { gap: 6px; margin-top: 6px; }
+.profile-stats div { padding: 7px 4px; border-radius: 10px; }
+.profile-stats b { font-size: 13px; }
+.profile-stats small { font-size: 8px; }
+
+/* ============================================================
+   جزئیات نوبت / گزارش
+   ============================================================ */
+.timeline { padding-right: 15px; }
+.timeline::before { right: 4px; width: 1.5px; }
+.timeline__item { padding-bottom: 12px; }
+.timeline__item::before { right: -15px; width: 10px; height: 10px; }
+.timeline__item b { font-size: 11px; }
+.timeline__item small { font-size: 9px; }
+
+/* ============================================================
+   شیت و توست
+   ============================================================ */
+.sheet { width: 100%; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+.sheet h2 { font-size: 15px; margin-bottom: 10px; }
+.sheet__grab { width: 34px; height: 3.5px; margin-bottom: 12px; }
+.toast { font-size: 10.5px; padding: 9px 13px; gap: 7px; }
+.toast-host { bottom: 20px; padding: 0 12px; }
+
+/* ============================================================
+   empty / notice
+   ============================================================ */
+.empty { padding: 22px 12px; gap: 6px; }
+.empty__icon { width: 42px; height: 42px; }
+.empty b { font-size: 12px; }
+.empty p { font-size: 10px; }
+.notice { padding: 9px 10px; font-size: 9.5px; border-radius: 10px; gap: 7px; }
+.notice .ic { width: 14px; height: 14px; }
+
+/* ============================================================
+   تم تاریک — سطوح اختصاصی
+   ============================================================ */
+[data-theme='dark'] .hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, #14414f 0%, rgba(20, 65, 79, 0) 62%),
+    radial-gradient(110% 80% at 0% 100%, #12403c 0%, rgba(18, 64, 60, 0) 60%),
+    linear-gradient(150deg, #10303a, #0c242c);
+  border-color: var(--line);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+}
+[data-theme='dark'] .hero__art { opacity: 0.32; }
+[data-theme='dark'] .hero__stat { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.07); }
+[data-theme='dark'] .health-head { background: linear-gradient(135deg, #12313b, #0e2830); }
+[data-theme='dark'] .doc-tile__chip { background: rgba(10, 26, 32, 0.85); color: var(--teal-300); }
+[data-theme='dark'] .sos-bar {
+  background: linear-gradient(105deg, #2b1815, #241715);
+  border-color: #4a2823;
+}
+[data-theme='dark'] .sos-bar__icon { background: #3a201b; }
+[data-theme='dark'] .profile-hero::before { background: radial-gradient(60% 100% at 50% 0%, rgba(72, 194, 184, 0.18), transparent 70%); }
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] .hero {
+    background:
+      radial-gradient(120% 90% at 100% 0%, #14414f 0%, rgba(20, 65, 79, 0) 62%),
+      radial-gradient(110% 80% at 0% 100%, #12403c 0%, rgba(18, 64, 60, 0) 60%),
+      linear-gradient(150deg, #10303a, #0c242c);
+    border-color: var(--line);
+  }
+  [data-theme='system'] .hero__stat { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.07); }
+  [data-theme='system'] .health-head { background: linear-gradient(135deg, #12313b, #0e2830); }
+  [data-theme='system'] .doc-tile__chip { background: rgba(10, 26, 32, 0.85); color: var(--teal-300); }
+  [data-theme='system'] .sos-bar { background: linear-gradient(105deg, #2b1815, #241715); border-color: #4a2823; }
+  [data-theme='system'] .sos-bar__icon { background: #3a201b; }
+}

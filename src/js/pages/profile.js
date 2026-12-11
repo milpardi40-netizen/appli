@@ -35,8 +35,8 @@ export function profilePage() {
       <small>${esc(me.mobile)} · عضو از مهر ۱۴۰۴</small>
       <div class="profile-stats">
         <div><b>${fa(visits.length)}</b><small>نوبت</small></div>
-        <div><b>${fa(3)}</b><small>داروی فعال</small></div>
-        <div><b>${esc(me.bloodType)}</b><small>گروه خونی</small></div>
+        <div><b>${fa(3)}</b><small>دارو</small></div>
+        <div><b>${esc(me.bloodType)}</b><small>خون</small></div>
       </div>
     </div>
 
