@@ -647,6 +647,9 @@ document.querySelectorAll('[data-icon]').forEach((el) => {
 });
 
 /* ---------- بوت ---------- */
+view.dataset.booted = '1';
+const bootError = document.getElementById('bootError');
+if (bootError) bootError.remove();
 initTheme();
 subscribe(render);
 initMonth();

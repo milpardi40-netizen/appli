@@ -7,6 +7,12 @@
 <meta name="description" content="کورا‌هلث — همراه هوشمند سلامت شما: رزرو نوبت، پروندهٔ سلامت، داروها و پیگیری وضعیت.">
 <title>کورا‌هلث — همراه هوشمند سلامت</title>
 <script>
+/* اگر فایل مستقیم (file://) باز شد، ماژول‌ها اجرا نمی‌شوند؛ به نسخهٔ تک‌فایلی برو */
+if (location.protocol === 'file:' && !/preview\.html$/.test(location.pathname)) {
+  location.replace('preview.html' + location.hash);
+}
+</script>
+<script>
 /* تم را پیش از رنگ‌آمیزی اعمال کن تا پرش رنگ نداشته باشیم */
 (function () {
   try {
@@ -18,8 +24,9 @@
 <link rel="icon" type="image/svg+xml" href="/public/images/logo.svg">
 <link rel="preload" href="/public/fonts/vazirmatn-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/public/fonts/vazirmatn-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/tokens.css">
-<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/tokens.css?v=3">
+<link rel="stylesheet" href="/src/styles/app.css?v=3">
+<noscript><style>.view-fallback{padding:24px;font-family:Vazirmatn,system-ui;text-align:center;line-height:2}</style></noscript>
 </head>
 <body>
 <div class="stage">
@@ -53,7 +60,12 @@
 
     <div class="app" id="app">
       <header class="appbar-slot" id="appbar-slot"></header>
-      <main class="view" id="view" tabindex="-1"></main>
+      <main class="view" id="view" tabindex="-1">
+        <div id="bootError" style="display:none;padding:28px 20px;text-align:center;line-height:2;color:#274851">
+          <b style="display:block;font-size:15px;margin-bottom:6px">اپ بارگذاری نشد</b>
+          <span style="font-size:12px">اگر فایل را مستقیم باز کرده‌اید، ماژول‌های JS اجرا نمی‌شوند. یا فایل <code>preview.html</code> را باز کنید، یا با دستور <code>python3 serve.py</code> اجرا کنید و آدرس <code>http://localhost:4173</code> را ببینید.</span>
+        </div>
+      </main>
       <nav class="tabbar" id="tabbar" aria-label="ناوبری اصلی"></nav>
     </div>
     <div class="device__home" aria-hidden="true"></div>
@@ -84,6 +96,17 @@
 </div>
 
 <div class="toast-host" id="toast-host" aria-live="polite"></div>
-<script type="module" src="/src/js/app.js"></script>
+<script>
+/* اگر ماژول در بازهٔ کوتاه اجرا نشود، راهنمای خطا را نشان بده */
+setTimeout(function () {
+  var view = document.getElementById('view');
+  var err = document.getElementById('bootError');
+  if (!view || !err) return;
+  if (view.dataset.booted === '1') return;
+  if (view.querySelector('.greet-card, .appbar, .doc-card, .card')) return;
+  err.style.display = 'block';
+}, 1800);
+</script>
+<script type="module" src="/src/js/app.js?v=3"></script>
 </body>
 </html>
